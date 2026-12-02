@@ -1,0 +1,82 @@
+[
+  {
+    "id": "minecraft:white_concrete",
+    "name": "Concreto blanco",
+    "hex": "#CFD5D6"
+  },
+  {
+    "id": "minecraft:light_gray_concrete",
+    "name": "Concreto gris claro",
+    "hex": "#7D7D73"
+  },
+  {
+    "id": "minecraft:gray_concrete",
+    "name": "Concreto gris",
+    "hex": "#36393D"
+  },
+  {
+    "id": "minecraft:black_concrete",
+    "name": "Concreto negro",
+    "hex": "#080A0F"
+  },
+  {
+    "id": "minecraft:brown_concrete",
+    "name": "Concreto marrón",
+    "hex": "#603B1F"
+  },
+  {
+    "id": "minecraft:red_concrete",
+    "name": "Concreto rojo",
+    "hex": "#8E2020"
+  },
+  {
+    "id": "minecraft:orange_concrete",
+    "name": "Concreto naranja",
+    "hex": "#E06101"
+  },
+  {
+    "id": "minecraft:yellow_concrete",
+    "name": "Concreto amarillo",
+    "hex": "#F1AF15"
+  },
+  {
+    "id": "minecraft:lime_concrete",
+    "name": "Concreto lima",
+    "hex": "#5EA818"
+  },
+  {
+    "id": "minecraft:green_concrete",
+    "name": "Concreto verde",
+    "hex": "#495B24"
+  },
+  {
+    "id": "minecraft:cyan_concrete",
+    "name": "Concreto cian",
+    "hex": "#157788"
+  },
+  {
+    "id": "minecraft:light_blue_concrete",
+    "name": "Concreto celeste",
+    "hex": "#2389C7"
+  },
+  {
+    "id": "minecraft:blue_concrete",
+    "name": "Concreto azul",
+    "hex": "#2C2E8F"
+  },
+  {
+    "id": "minecraft:purple_concrete",
+    "name": "Concreto morado",
+    "hex": "#641F9C"
+  },
+  {
+    "id": "minecraft:magenta_concrete",
+    "name": "Concreto magenta",
+    "hex": "#A9309F"
+  },
+  {
+    "id": "minecraft:pink_concrete",
+    "name": "Concreto rosa",
+    "hex": "#D5658E"
+  }
+]
