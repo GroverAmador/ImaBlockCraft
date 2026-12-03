@@ -102,9 +102,37 @@ class AppDatabase extends _$AppDatabase {
     ];
   }
 
-  Future<int> saveProject(String name, BlockMosaic mosaic) {
+  Future<List<MinecraftBlock>> loadConversionPalette() async {
+    final entries = jsonDecode(
+      await rootBundle.loadString('assets/blocks/generated_palette.json'),
+    ) as List;
+    return entries.map((entry) {
+      final hex = entry['hex'] as String;
+      final rgb = int.parse(hex.substring(1), radix: 16);
+      final r = (rgb >> 16) & 255;
+      final g = (rgb >> 8) & 255;
+      final b = rgb & 255;
+      return MinecraftBlock(
+        minecraftId: entry['id'] as String,
+        name: entry['name'] as String,
+        r: r,
+        g: g,
+        b: b,
+        hex: hex,
+        lab: rgbToLab(r, g, b),
+        mapRgb: entry['mapRgb'] as int,
+      );
+    }).toList();
+  }
+
+  Future<int> saveProject(String name, BlockMosaic mosaic) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) throw ArgumentError.value(name, 'name');
+    final styles = mosaic.styles.isEmpty
+        ? await _legacyStyles(mosaic.materials.keys)
+        : mosaic.styles;
+    final ids = mosaic.materials.keys.toList();
+    final indices = {for (var i = 0; i < ids.length; i++) ids[i]: i};
     return into(projects).insert(
       ProjectsCompanion.insert(
         name: trimmed,
@@ -112,7 +140,15 @@ class AppDatabase extends _$AppDatabase {
         width: mosaic.width,
         height: mosaic.height,
         aspectRatio: mosaic.aspectRatio,
-        cellsJson: jsonEncode(mosaic.cells),
+        cellsJson: jsonEncode({
+          'mode': mosaic.mode.name,
+          'blocks': [
+            for (final id in ids)
+              [id, styles[id]?.name ?? id, styles[id]?.rgb ?? 0x808080],
+          ],
+          'cells': [for (final id in mosaic.cells) indices[id]],
+          if (mosaic.elevations case final elevations?) 'elevations': elevations,
+        }),
         materialsJson: jsonEncode(mosaic.materials),
       ),
     );
@@ -126,6 +162,29 @@ class AppDatabase extends _$AppDatabase {
       projects,
     )..where((p) => p.id.equals(id))).getSingleOrNull();
     if (row == null) return null;
+    final payload = jsonDecode(row.cellsJson);
+    final List<String> cells;
+    final Map<String, BlockStyle> styles;
+    var mode = MosaicMode.front;
+    List<int>? elevations;
+    if (payload is List) {
+      cells = List<String>.from(payload);
+      styles = await _legacyStyles(cells.toSet());
+    } else {
+      final blocks = payload['blocks'] as List;
+      cells = [
+        for (final index in payload['cells'] as List)
+          blocks[index as int][0] as String,
+      ];
+      styles = {
+        for (final block in blocks)
+          block[0] as String: (name: block[1] as String, rgb: block[2] as int),
+      };
+      mode = MosaicMode.values.byName(payload['mode'] as String);
+      if (payload['elevations'] case final List values) {
+        elevations = List<int>.from(values);
+      }
+    }
     return SavedProject(
       id: row.id,
       name: row.name,
@@ -134,9 +193,25 @@ class AppDatabase extends _$AppDatabase {
         width: row.width,
         height: row.height,
         aspectRatio: row.aspectRatio,
-        cells: List<String>.from(jsonDecode(row.cellsJson) as List),
+        cells: cells,
+        styles: styles,
+        mode: mode,
+        elevations: elevations,
       ),
     );
+  }
+
+  Future<Map<String, BlockStyle>> _legacyStyles(Iterable<String> ids) async {
+    final rows = await (select(blocks)
+          ..where((row) => row.minecraftId.isIn(ids)))
+        .get();
+    return {
+      for (final row in rows)
+        row.minecraftId: (
+          name: row.name,
+          rgb: (row.r << 16) | (row.g << 8) | row.b,
+        ),
+    };
   }
 
   Future<int> deleteProject(int id) =>

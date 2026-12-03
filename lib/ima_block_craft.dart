@@ -17,7 +17,7 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 });
 
 final paletteProvider = FutureProvider<List<MinecraftBlock>>(
-  (ref) => ref.watch(databaseProvider).loadPalette(),
+  (ref) => ref.watch(databaseProvider).loadConversionPalette(),
 );
 
 final projectsProvider = StreamProvider<List<Project>>(
@@ -46,6 +46,7 @@ class _HomeState extends ConsumerState<_Home> {
   Uint8List? _image;
   BlockMosaic? _mosaic;
   int _resolution = 64;
+  ConversionOptions _options = const ConversionOptions(mode: MosaicMode.map);
   bool _busy = false;
   String? _status;
 
@@ -72,17 +73,44 @@ class _HomeState extends ConsumerState<_Home> {
     }
     final bytes = await selected.readAsBytes();
     if (!mounted) return;
-    await _convert(bytes);
+    await _convert(image: bytes);
     if (mounted) _image = bytes;
   }, 'No se pudo abrir la imagen. Prueba con un PNG o JPEG válido.');
 
-  Future<void> _convert([Uint8List? image]) async {
+  Future<void> _convert({Uint8List? image, ConversionOptions? options}) async {
     final bytes = image ?? _image;
     if (bytes == null) return;
     final palette = await ref.read(paletteProvider.future);
     if (!mounted) return;
-    final mosaic = await convertImage(bytes, _resolution, palette);
-    if (mounted) setState(() => _mosaic = mosaic);
+    final settings = options ?? _options;
+    final mosaic = await convertImage(
+      bytes,
+      _resolution,
+      palette,
+      options: settings,
+    );
+    if (mounted) {
+      setState(() {
+        _options = settings;
+        _mosaic = mosaic;
+      });
+    }
+  }
+
+  Future<void> _configure() async {
+    final options = await showDialog<ConversionOptions>(
+      context: context,
+      builder: (context) => _ConversionDialog(_options),
+    );
+    if (!mounted || options == null) return;
+    if (_image == null) {
+      setState(() => _options = options);
+      return;
+    }
+    await _run(
+      () => _convert(options: options),
+      'No se pudo aplicar los ajustes.',
+    );
   }
 
   Future<void> _save() async {
@@ -178,12 +206,19 @@ class _HomeState extends ConsumerState<_Home> {
                   onPressed: _busy || mosaic == null ? null : _save,
                   child: const Text('Guardar'),
                 ),
+                TextButton.icon(
+                  onPressed: _busy ? null : _configure,
+                  icon: const Icon(Icons.tune),
+                  label: Text(_modeLabel(_options.mode)),
+                ),
               ],
             ),
             if (_busy) const LinearProgressIndicator(),
             if (_status case final status?) Text(status),
             Expanded(
-              child: palette.when(
+              child: mosaic != null
+                  ? MosaicCanvas(key: ObjectKey(mosaic), mosaic: mosaic)
+                  : palette.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (_, _) => Center(
                   child: TextButton(
@@ -191,21 +226,9 @@ class _HomeState extends ConsumerState<_Home> {
                     child: const Text('Reintentar cargar el catálogo'),
                   ),
                 ),
-                data: (blocks) {
-                  if (mosaic == null) {
-                    return const Center(
-                      child: Text('Importa una imagen PNG o JPEG'),
-                    );
-                  }
-                  final byId = {
-                    for (final block in blocks) block.minecraftId: block,
-                  };
-                  return MosaicCanvas(
-                    key: ObjectKey(mosaic),
-                    mosaic: mosaic,
-                    palette: byId,
-                  );
-                },
+                data: (_) => const Center(
+                  child: Text('Importa una imagen PNG o JPEG'),
+                ),
               ),
             ),
             if (mosaic != null)
@@ -213,13 +236,16 @@ class _HomeState extends ConsumerState<_Home> {
                 title: Text(
                   '${mosaic.width} × ${mosaic.height} · ${mosaic.total} bloques',
                 ),
+                subtitle: Text(
+                  mosaic.elevations == null
+                      ? _modeLabel(mosaic.mode)
+                      : 'Mapa con relieve · Norte arriba',
+                ),
                 trailing: TextButton(
                   onPressed: () {
-                    final blocks =
-                        palette.asData?.value ?? const <MinecraftBlock>[];
                     Navigator.of(context).push<void>(
                       MaterialPageRoute(
-                        builder: (context) => _Materials(mosaic, blocks),
+                        builder: (context) => _Materials(mosaic),
                       ),
                     );
                   },
@@ -231,6 +257,90 @@ class _HomeState extends ConsumerState<_Home> {
       ),
     );
   }
+}
+
+String _modeLabel(MosaicMode mode) =>
+    mode == MosaicMode.map ? 'Mapa' : 'De frente';
+
+class _ConversionDialog extends StatefulWidget {
+  const _ConversionDialog(this.options);
+
+  final ConversionOptions options;
+
+  @override
+  State<_ConversionDialog> createState() => _ConversionDialogState();
+}
+
+class _ConversionDialogState extends State<_ConversionDialog> {
+  late var _mode = widget.options.mode;
+  late var _relief = widget.options.reliefLimit.toDouble();
+  late var _saturation = widget.options.saturation;
+  late var _hue = widget.options.hue;
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Ajustes de conversión'),
+    scrollable: true,
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        DropdownButton<MosaicMode>(
+          value: _mode,
+          items: [
+            for (final mode in MosaicMode.values)
+              DropdownMenuItem(value: mode, child: Text(_modeLabel(mode))),
+          ],
+          onChanged: (mode) => setState(() => _mode = mode!),
+        ),
+        if (_mode == MosaicMode.map) ...[
+          Text(_relief == 0 ? 'Mapa plano' : 'Relieve máximo · ${_relief.round()}'),
+          Slider(
+            value: _relief,
+            max: 16,
+            divisions: 16,
+            label: '${_relief.round()}',
+            onChanged: (value) => setState(() => _relief = value),
+          ),
+          if (_relief > 0)
+            const Text('Coloca una fila de referencia a altura 0 al norte.'),
+        ],
+        Text('Saturación · ${(_saturation * 100).round()} %'),
+        Slider(
+          value: _saturation,
+          max: 2,
+          divisions: 20,
+          onChanged: (value) => setState(() => _saturation = value),
+        ),
+        Text('Matiz · ${_hue.round()}°'),
+        Slider(
+          value: _hue,
+          min: -180,
+          max: 180,
+          divisions: 72,
+          onChanged: (value) => setState(() => _hue = value),
+        ),
+      ],
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancelar'),
+      ),
+      FilledButton(
+        onPressed: () => Navigator.pop(
+          context,
+          ConversionOptions(
+            mode: _mode,
+            reliefLimit: _relief.round(),
+            saturation: _saturation,
+            hue: _hue,
+          ),
+        ),
+        child: const Text('Aplicar'),
+      ),
+    ],
+  );
 }
 
 class _ProjectNameDialog extends StatefulWidget {
@@ -266,14 +376,12 @@ class _ProjectNameDialogState extends State<_ProjectNameDialog> {
 }
 
 class _Materials extends StatelessWidget {
-  const _Materials(this.mosaic, this.blocks);
+  const _Materials(this.mosaic);
 
   final BlockMosaic mosaic;
-  final List<MinecraftBlock> blocks;
 
   @override
   Widget build(BuildContext context) {
-    final names = {for (final block in blocks) block.minecraftId: block.name};
     final entries = mosaic.materials.entries.toList();
     return Scaffold(
       appBar: AppBar(title: Text('Materiales · ${mosaic.total} bloques')),
@@ -283,7 +391,7 @@ class _Materials extends StatelessWidget {
           final entry = entries[index];
           final percent = (100 * entry.value / mosaic.total).toStringAsFixed(1);
           return ListTile(
-            title: Text(names[entry.key] ?? entry.key),
+            title: Text(mosaic.styles[entry.key]?.name ?? entry.key),
             subtitle: Text(entry.key),
             trailing: Text('${entry.value} · $percent %'),
           );

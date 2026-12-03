@@ -9,23 +9,48 @@ import '../../core/models.dart';
 
 const resolutions = [16, 32, 64, 96, 128];
 
+class ConversionOptions {
+  const ConversionOptions({
+    this.mode = MosaicMode.front,
+    this.reliefLimit = 0,
+    this.saturation = 1,
+    this.hue = 0,
+  });
+
+  final MosaicMode mode;
+  final int reliefLimit;
+  final double saturation;
+  final double hue;
+}
+
 Future<BlockMosaic> convertImage(
   Uint8List bytes,
   int resolution,
-  List<MinecraftBlock> palette,
-) {
-  if (!resolutions.contains(resolution) || palette.isEmpty) {
+  List<MinecraftBlock> palette, {
+  ConversionOptions options = const ConversionOptions(),
+}) {
+  final eligible = options.mode == MosaicMode.map
+      ? palette.where((block) => block.mapRgb != null).toList()
+      : palette;
+  if (!resolutions.contains(resolution) || eligible.isEmpty) {
     throw ArgumentError(
       'Se necesita una resolución válida y al menos un bloque',
     );
   }
-  return Isolate.run(() => _convert(bytes, resolution, palette));
+  if (options.reliefLimit < 0 ||
+      !options.hue.isFinite ||
+      !options.saturation.isFinite ||
+      options.saturation < 0) {
+    throw ArgumentError('Ajustes de conversión inválidos');
+  }
+  return Isolate.run(() => _convert(bytes, resolution, eligible, options));
 }
 
 BlockMosaic _convert(
   Uint8List bytes,
   int resolution,
   List<MinecraftBlock> palette,
+  ConversionOptions options,
 ) {
   final decoder = img.findDecoderForData(bytes);
   if (decoder is! img.PngDecoder && decoder is! img.JpegDecoder) {
@@ -49,28 +74,59 @@ BlockMosaic _convert(
     height: height,
     interpolation: img.Interpolation.nearest,
   );
-  final matches = <int, String>{};
+  final map = options.mode == MosaicMode.map;
+  final relief = map ? options.reliefLimit : 0;
+  final shades = {
+    for (final step in relief == 0 ? [0] : [0, -1, 1])
+      step: [
+        for (final block in palette)
+          (block, map ? _labOf(mapShade(block.mapRgb!, step)) : block.lab),
+      ],
+  };
+  final matches = <(int, bool, bool), (MinecraftBlock, int)>{};
   final cells = <String>[];
+  final styles = <String, BlockStyle>{};
+  final elevations = relief == 0 ? null : <int>[];
   for (final pixel in resized) {
     final alpha = resized.hasAlpha ? pixel.aNormalized : 1.0;
     final r = (255 * (1 - alpha + alpha * pixel.rNormalized)).round();
     final g = (255 * (1 - alpha + alpha * pixel.gNormalized)).round();
     final b = (255 * (1 - alpha + alpha * pixel.bNormalized)).round();
-    final rgb = (r << 16) | (g << 8) | b;
-    cells.add(
-      matches.putIfAbsent(rgb, () {
-        final lab = rgbToLab(r, g, b);
+    final rgb = _adjustColor(r, g, b, options);
+    final north = elevations == null || cells.length < width
+        ? 0
+        : elevations[cells.length - width];
+    final canDescend = north > 0;
+    final canAscend = north < relief;
+    final (block, step) = matches.putIfAbsent(
+      (rgb, canDescend, canAscend),
+      () {
+        final lab = _labOf(rgb);
         var best = palette.first;
-        var minDistance = deltaE76Squared(lab, best.lab);
-        for (final block in palette.skip(1)) {
-          final distance = deltaE76Squared(lab, block.lab);
+        var bestStep = 0;
+        var minDistance = double.infinity;
+        for (final entry in shades.entries) {
+          final step = entry.key;
+          if ((step < 0 && !canDescend) || (step > 0 && !canAscend)) {
+            continue;
+          }
+          for (final (candidate, color) in entry.value) {
+            final distance = deltaE76Squared(lab, color);
           if (distance < minDistance) {
-            best = block;
+              best = candidate;
+              bestStep = step;
             minDistance = distance;
           }
+          }
         }
-        return best.minecraftId;
-      }),
+        return (best, bestStep);
+      },
+    );
+    cells.add(block.minecraftId);
+    elevations?.add(north + step);
+    styles[block.minecraftId] = (
+      name: block.name,
+      rgb: map ? block.mapRgb! : block.rgb,
     );
   }
   return BlockMosaic(
@@ -78,5 +134,26 @@ BlockMosaic _convert(
     height: height,
     aspectRatio: ratio,
     cells: cells,
+    mode: options.mode,
+    styles: styles,
+    elevations: elevations,
   );
+}
+
+Lab _labOf(int rgb) =>
+    rgbToLab((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255);
+
+int _adjustColor(int r, int g, int b, ConversionOptions options) {
+  if (options.saturation == 1 && options.hue == 0) {
+    return (r << 16) | (g << 8) | b;
+  }
+  final hsl = img.rgbToHsl(r, g, b);
+  final rgb = [0, 0, 0];
+  img.hslToRgb(
+    (hsl[0] + options.hue / 360) % 1,
+    (hsl[1] * options.saturation).clamp(0, 1),
+    hsl[2],
+    rgb,
+  );
+  return (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
 }

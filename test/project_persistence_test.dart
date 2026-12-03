@@ -1,10 +1,48 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ima_block_craft/core/data/app_database.dart';
 import 'package:ima_block_craft/core/models.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('seeds the complete catalog in a new SQLite file', () async {
+    final directory = await Directory.systemTemp.createTemp('imablockcraft_');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/catalog.sqlite');
+    final seed =
+        jsonDecode(await rootBundle.loadString('assets/blocks/palette.json'))
+            as List<dynamic>;
+    final expected = {
+      for (final entry in seed)
+        entry['id'] as String: (
+          entry['name'] as String,
+          entry['hex'] as String,
+        ),
+    };
+    expect(expected, hasLength(16));
+
+    final database = AppDatabase(NativeDatabase(file));
+    try {
+      final palette = await database.loadPalette();
+      expect({
+        for (final block in palette) block.minecraftId: (block.name, block.hex),
+      }, expected);
+    } finally {
+      await database.close();
+    }
+
+    final reopened = AppDatabase(NativeDatabase(file));
+    addTearDown(reopened.close);
+    final palette = await reopened.loadPalette();
+    expect({
+      for (final block in palette) block.minecraftId: (block.name, block.hex),
+    }, expected);
+  });
 
   test(
     'seeds the palette and saves, restores, and deletes a project',

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/models.dart';
 
 class MosaicCanvas extends StatefulWidget {
-  const MosaicCanvas({super.key, required this.mosaic, required this.palette});
+  const MosaicCanvas({super.key, required this.mosaic, this.palette = const {}});
 
   final BlockMosaic mosaic;
   final Map<String, MinecraftBlock> palette;
@@ -28,19 +28,28 @@ class _MosaicCanvasState extends State<MosaicCanvas> {
   Widget build(BuildContext context) {
     final mosaic = widget.mosaic;
     final selected = _selected;
-    final block = selected == null
+    final id = selected == null ? null : mosaic.blockAt(selected.$1, selected.$2);
+    final block = widget.palette[id];
+    final rgb = selected == null
         ? null
-        : widget.palette[mosaic.blockAt(selected.$1, selected.$2)];
+        : mosaic.colorAt(selected.$1, selected.$2) ?? block?.rgb;
+    final color = rgb == null ? null : rgb.toRadixString(16).padLeft(6, '0').toUpperCase();
     return Column(
       children: [
         ListTile(
-          leading: block == null
+          leading: rgb == null
               ? const Icon(Icons.grid_on)
-              : CircleAvatar(backgroundColor: _color(block)),
-          title: Text(block?.name ?? 'Toca un bloque para inspeccionarlo'),
+              : CircleAvatar(backgroundColor: Color(0xFF000000 | rgb)),
+          title: Text(mosaic.styles[id]?.name ?? block?.name ?? id ??
+              'Toca un bloque para inspeccionarlo'),
           subtitle: selected == null
               ? null
-              : Text('(${selected.$1}, ${selected.$2}) · ${block?.hex ?? ''}'),
+              : Text([
+                  '(${selected.$1}, ${selected.$2})',
+                  if (color != null) '#$color',
+                  if (mosaic.elevations != null)
+                    'Altura ${mosaic.elevationAt(selected.$1, selected.$2)}',
+                ].join(' · ')),
           trailing: IconButton(
             tooltip: 'Restablecer zoom',
             onPressed: () => _transform.value = Matrix4.identity(),
@@ -102,9 +111,6 @@ class _MosaicCanvasState extends State<MosaicCanvas> {
   }
 }
 
-Color _color(MinecraftBlock block) =>
-    Color.fromARGB(255, block.r, block.g, block.b);
-
 class _MosaicPainter extends CustomPainter {
   const _MosaicPainter(
     this.mosaic,
@@ -128,8 +134,8 @@ class _MosaicPainter extends CustomPainter {
     final paint = Paint()..isAntiAlias = false;
     for (var y = 0; y < mosaic.height; y++) {
       for (var x = 0; x < mosaic.width; x++) {
-        final block = palette[mosaic.blockAt(x, y)];
-        paint.color = block == null ? Colors.grey : _color(block);
+        final rgb = mosaic.colorAt(x, y) ?? palette[mosaic.blockAt(x, y)]?.rgb;
+        paint.color = rgb == null ? Colors.grey : Color(0xFF000000 | rgb);
         canvas.drawRect(_cellRect(x, y), paint);
       }
     }
