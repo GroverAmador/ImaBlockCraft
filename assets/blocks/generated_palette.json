@@ -1,0 +1,647 @@
+[
+  {
+    "id": "minecraft:white_concrete",
+    "name": "Concreto blanco",
+    "hex": "#CFD5D6",
+    "mapRgb": 16777215
+  },
+  {
+    "id": "minecraft:light_gray_concrete",
+    "name": "Concreto gris claro",
+    "hex": "#7D7D73",
+    "mapRgb": 10066329
+  },
+  {
+    "id": "minecraft:gray_concrete",
+    "name": "Concreto gris",
+    "hex": "#373A3E",
+    "mapRgb": 5000268
+  },
+  {
+    "id": "minecraft:black_concrete",
+    "name": "Concreto negro",
+    "hex": "#080A0F",
+    "mapRgb": 1644825
+  },
+  {
+    "id": "minecraft:brown_concrete",
+    "name": "Concreto marrón",
+    "hex": "#603C20",
+    "mapRgb": 6704179
+  },
+  {
+    "id": "minecraft:red_concrete",
+    "name": "Concreto rojo",
+    "hex": "#8E2121",
+    "mapRgb": 10040115
+  },
+  {
+    "id": "minecraft:orange_concrete",
+    "name": "Concreto naranja",
+    "hex": "#E06101",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:yellow_concrete",
+    "name": "Concreto amarillo",
+    "hex": "#F1AF15",
+    "mapRgb": 15066419
+  },
+  {
+    "id": "minecraft:lime_concrete",
+    "name": "Concreto lima",
+    "hex": "#5EA918",
+    "mapRgb": 8375321
+  },
+  {
+    "id": "minecraft:green_concrete",
+    "name": "Concreto verde",
+    "hex": "#495B24",
+    "mapRgb": 6717235
+  },
+  {
+    "id": "minecraft:cyan_concrete",
+    "name": "Concreto cian",
+    "hex": "#157788",
+    "mapRgb": 5013401
+  },
+  {
+    "id": "minecraft:light_blue_concrete",
+    "name": "Concreto celeste",
+    "hex": "#2489C7",
+    "mapRgb": 6724056
+  },
+  {
+    "id": "minecraft:blue_concrete",
+    "name": "Concreto azul",
+    "hex": "#2D2F8F",
+    "mapRgb": 3361970
+  },
+  {
+    "id": "minecraft:purple_concrete",
+    "name": "Concreto morado",
+    "hex": "#64209C",
+    "mapRgb": 8339378
+  },
+  {
+    "id": "minecraft:magenta_concrete",
+    "name": "Concreto magenta",
+    "hex": "#A9309F",
+    "mapRgb": 11685080
+  },
+  {
+    "id": "minecraft:pink_concrete",
+    "name": "Concreto rosa",
+    "hex": "#D6658F",
+    "mapRgb": 15892389
+  },
+  {
+    "id": "minecraft:white_wool",
+    "name": "Lana blanca",
+    "hex": "#EAECED",
+    "mapRgb": 16777215
+  },
+  {
+    "id": "minecraft:white_terracotta",
+    "name": "Terracota blanca",
+    "hex": "#D2B2A1",
+    "mapRgb": 13742497
+  },
+  {
+    "id": "minecraft:light_gray_wool",
+    "name": "Lana gris clara",
+    "hex": "#8E8E87",
+    "mapRgb": 10066329
+  },
+  {
+    "id": "minecraft:light_gray_terracotta",
+    "name": "Terracota gris clara",
+    "hex": "#876B62",
+    "mapRgb": 8874850
+  },
+  {
+    "id": "minecraft:gray_wool",
+    "name": "Lana gris",
+    "hex": "#3F4448",
+    "mapRgb": 5000268
+  },
+  {
+    "id": "minecraft:gray_terracotta",
+    "name": "Terracota gris",
+    "hex": "#3A2A24",
+    "mapRgb": 3746083
+  },
+  {
+    "id": "minecraft:black_wool",
+    "name": "Lana negra",
+    "hex": "#15151A",
+    "mapRgb": 1644825
+  },
+  {
+    "id": "minecraft:black_terracotta",
+    "name": "Terracota negra",
+    "hex": "#251710",
+    "mapRgb": 2430480
+  },
+  {
+    "id": "minecraft:brown_wool",
+    "name": "Lana marrón",
+    "hex": "#724829",
+    "mapRgb": 6704179
+  },
+  {
+    "id": "minecraft:brown_terracotta",
+    "name": "Terracota marrón",
+    "hex": "#4D3324",
+    "mapRgb": 4993571
+  },
+  {
+    "id": "minecraft:red_wool",
+    "name": "Lana roja",
+    "hex": "#A12723",
+    "mapRgb": 10040115
+  },
+  {
+    "id": "minecraft:red_terracotta",
+    "name": "Terracota roja",
+    "hex": "#8F3D2F",
+    "mapRgb": 9321518
+  },
+  {
+    "id": "minecraft:orange_wool",
+    "name": "Lana naranja",
+    "hex": "#F17614",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:orange_terracotta",
+    "name": "Terracota naranja",
+    "hex": "#A25426",
+    "mapRgb": 10441252
+  },
+  {
+    "id": "minecraft:yellow_wool",
+    "name": "Lana amarilla",
+    "hex": "#F9C628",
+    "mapRgb": 15066419
+  },
+  {
+    "id": "minecraft:yellow_terracotta",
+    "name": "Terracota amarilla",
+    "hex": "#BA8523",
+    "mapRgb": 12223780
+  },
+  {
+    "id": "minecraft:lime_wool",
+    "name": "Lana lima",
+    "hex": "#70B91A",
+    "mapRgb": 8375321
+  },
+  {
+    "id": "minecraft:lime_terracotta",
+    "name": "Terracota lima",
+    "hex": "#687635",
+    "mapRgb": 6780213
+  },
+  {
+    "id": "minecraft:green_wool",
+    "name": "Lana verde",
+    "hex": "#556E1C",
+    "mapRgb": 6717235
+  },
+  {
+    "id": "minecraft:green_terracotta",
+    "name": "Terracota verde",
+    "hex": "#4C532A",
+    "mapRgb": 5001770
+  },
+  {
+    "id": "minecraft:cyan_wool",
+    "name": "Lana cian",
+    "hex": "#158A91",
+    "mapRgb": 5013401
+  },
+  {
+    "id": "minecraft:cyan_terracotta",
+    "name": "Terracota cian",
+    "hex": "#575B5B",
+    "mapRgb": 5725276
+  },
+  {
+    "id": "minecraft:light_blue_wool",
+    "name": "Lana celeste",
+    "hex": "#3AAFD9",
+    "mapRgb": 6724056
+  },
+  {
+    "id": "minecraft:light_blue_terracotta",
+    "name": "Terracota celeste",
+    "hex": "#716D8A",
+    "mapRgb": 7367818
+  },
+  {
+    "id": "minecraft:blue_wool",
+    "name": "Lana azul",
+    "hex": "#35399D",
+    "mapRgb": 3361970
+  },
+  {
+    "id": "minecraft:blue_terracotta",
+    "name": "Terracota azul",
+    "hex": "#4A3C5B",
+    "mapRgb": 4996700
+  },
+  {
+    "id": "minecraft:purple_wool",
+    "name": "Lana morada",
+    "hex": "#7A2AAD",
+    "mapRgb": 8339378
+  },
+  {
+    "id": "minecraft:purple_terracotta",
+    "name": "Terracota morada",
+    "hex": "#764656",
+    "mapRgb": 8014168
+  },
+  {
+    "id": "minecraft:magenta_wool",
+    "name": "Lana magenta",
+    "hex": "#BE45B4",
+    "mapRgb": 11685080
+  },
+  {
+    "id": "minecraft:magenta_terracotta",
+    "name": "Terracota magenta",
+    "hex": "#96586D",
+    "mapRgb": 9787244
+  },
+  {
+    "id": "minecraft:pink_wool",
+    "name": "Lana rosa",
+    "hex": "#EE8DAC",
+    "mapRgb": 15892389
+  },
+  {
+    "id": "minecraft:pink_terracotta",
+    "name": "Terracota rosa",
+    "hex": "#A24E4F",
+    "mapRgb": 10505550
+  },
+  {
+    "id": "minecraft:stone",
+    "name": "Piedra",
+    "hex": "#7E0000",
+    "mapRgb": 7368816
+  },
+  {
+    "id": "minecraft:cobblestone",
+    "name": "Roca",
+    "hex": "#807F80",
+    "mapRgb": 7368816
+  },
+  {
+    "id": "minecraft:mossy_cobblestone",
+    "name": "Roca musgosa",
+    "hex": "#6E765F",
+    "mapRgb": 7368816
+  },
+  {
+    "id": "minecraft:stone_bricks",
+    "name": "Ladrillos de piedra",
+    "hex": "#7A7A7A",
+    "mapRgb": 7368816
+  },
+  {
+    "id": "minecraft:mossy_stone_bricks",
+    "name": "Ladrillos de piedra musgosos",
+    "hex": "#737969"
+  },
+  {
+    "id": "minecraft:smooth_stone",
+    "name": "Piedra lisa",
+    "hex": "#9F0000"
+  },
+  {
+    "id": "minecraft:granite",
+    "name": "Granito",
+    "hex": "#956756",
+    "mapRgb": 9923917
+  },
+  {
+    "id": "minecraft:polished_granite",
+    "name": "Granito pulido",
+    "hex": "#9A6B59"
+  },
+  {
+    "id": "minecraft:diorite",
+    "name": "Diorita",
+    "hex": "#BDBCBD",
+    "mapRgb": 16776437
+  },
+  {
+    "id": "minecraft:polished_diorite",
+    "name": "Diorita pulida",
+    "hex": "#C1C1C3"
+  },
+  {
+    "id": "minecraft:andesite",
+    "name": "Andesita",
+    "hex": "#888889",
+    "mapRgb": 7368816
+  },
+  {
+    "id": "minecraft:polished_andesite",
+    "name": "Andesita pulida",
+    "hex": "#848786"
+  },
+  {
+    "id": "minecraft:cobbled_deepslate",
+    "name": "Pizarra profunda rocosa",
+    "hex": "#4D4D51",
+    "mapRgb": 6579300
+  },
+  {
+    "id": "minecraft:deepslate_bricks",
+    "name": "Ladrillos de pizarra profunda",
+    "hex": "#474747"
+  },
+  {
+    "id": "minecraft:tuff",
+    "name": "Toba",
+    "hex": "#6C6D67",
+    "mapRgb": 3746083
+  },
+  {
+    "id": "minecraft:calcite",
+    "name": "Calcita",
+    "hex": "#DFE0DD",
+    "mapRgb": 13742497
+  },
+  {
+    "id": "minecraft:dripstone_block",
+    "name": "Bloque de espeleotema",
+    "hex": "#866C5D",
+    "mapRgb": 4993571
+  },
+  {
+    "id": "minecraft:bricks",
+    "name": "Ladrillos",
+    "hex": "#976253",
+    "mapRgb": 10040115
+  },
+  {
+    "id": "minecraft:mud_bricks",
+    "name": "Ladrillos de barro",
+    "hex": "#89684F",
+    "mapRgb": 8874850
+  },
+  {
+    "id": "minecraft:mud",
+    "name": "Barro",
+    "hex": "#3C393D",
+    "mapRgb": 5725276
+  },
+  {
+    "id": "minecraft:dirt",
+    "name": "Tierra",
+    "hex": "#866043",
+    "mapRgb": 9923917
+  },
+  {
+    "id": "minecraft:clay",
+    "name": "Arcilla",
+    "hex": "#A1A6B3",
+    "mapRgb": 10791096
+  },
+  {
+    "id": "minecraft:moss_block",
+    "name": "Bloque de musgo",
+    "hex": "#596E2D"
+  },
+  {
+    "id": "minecraft:terracotta",
+    "name": "Terracota",
+    "hex": "#985E44",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:oak_planks",
+    "name": "Tablones de roble",
+    "hex": "#A2834F",
+    "mapRgb": 9402184
+  },
+  {
+    "id": "minecraft:spruce_planks",
+    "name": "Tablones de abeto",
+    "hex": "#735531",
+    "mapRgb": 8476209
+  },
+  {
+    "id": "minecraft:birch_planks",
+    "name": "Tablones de abedul",
+    "hex": "#C0AF79",
+    "mapRgb": 16247203
+  },
+  {
+    "id": "minecraft:jungle_planks",
+    "name": "Tablones de jungla",
+    "hex": "#A07351",
+    "mapRgb": 9923917
+  },
+  {
+    "id": "minecraft:acacia_planks",
+    "name": "Tablones de acacia",
+    "hex": "#A85A32",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:dark_oak_planks",
+    "name": "Tablones de roble oscuro",
+    "hex": "#432B14",
+    "mapRgb": 6704179
+  },
+  {
+    "id": "minecraft:mangrove_planks",
+    "name": "Tablones de mangle",
+    "hex": "#763631",
+    "mapRgb": 10040115
+  },
+  {
+    "id": "minecraft:cherry_planks",
+    "name": "Tablones de cerezo",
+    "hex": "#E3B3AD",
+    "mapRgb": 13742497
+  },
+  {
+    "id": "minecraft:bamboo_planks",
+    "name": "Tablones de bambú",
+    "hex": "#C1AD50",
+    "mapRgb": 15066419
+  },
+  {
+    "id": "minecraft:crimson_planks",
+    "name": "Tablones carmesí",
+    "hex": "#653147",
+    "mapRgb": 9715553
+  },
+  {
+    "id": "minecraft:warped_planks",
+    "name": "Tablones distorsionados",
+    "hex": "#2B6963",
+    "mapRgb": 3837580
+  },
+  {
+    "id": "minecraft:netherrack",
+    "name": "Netherrack",
+    "hex": "#622626",
+    "mapRgb": 7340544
+  },
+  {
+    "id": "minecraft:nether_bricks",
+    "name": "Ladrillos del Nether",
+    "hex": "#2C161A",
+    "mapRgb": 7340544
+  },
+  {
+    "id": "minecraft:red_nether_bricks",
+    "name": "Ladrillos rojos del Nether",
+    "hex": "#460709",
+    "mapRgb": 7340544
+  },
+  {
+    "id": "minecraft:nether_wart_block",
+    "name": "Bloque de verrugas del Nether",
+    "hex": "#730302",
+    "mapRgb": 10040115
+  },
+  {
+    "id": "minecraft:warped_wart_block",
+    "name": "Bloque de verrugas distorsionadas",
+    "hex": "#177879",
+    "mapRgb": 1356933
+  },
+  {
+    "id": "minecraft:blackstone",
+    "name": "Piedra negra",
+    "hex": "#2A2329",
+    "mapRgb": 1644825
+  },
+  {
+    "id": "minecraft:obsidian",
+    "name": "Obsidiana",
+    "hex": "#0F0B19",
+    "mapRgb": 1644825
+  },
+  {
+    "id": "minecraft:crying_obsidian",
+    "name": "Obsidiana llorosa",
+    "hex": "#210A3C",
+    "mapRgb": 1644825
+  },
+  {
+    "id": "minecraft:end_stone",
+    "name": "Piedra del End",
+    "hex": "#DCDF9E",
+    "mapRgb": 16247203
+  },
+  {
+    "id": "minecraft:purpur_block",
+    "name": "Bloque de purpur",
+    "hex": "#AA7EAA",
+    "mapRgb": 11685080
+  },
+  {
+    "id": "minecraft:prismarine",
+    "name": "Prismarina",
+    "hex": "#639C97",
+    "mapRgb": 5013401
+  },
+  {
+    "id": "minecraft:prismarine_bricks",
+    "name": "Ladrillos de prismarina",
+    "hex": "#63AC9E",
+    "mapRgb": 6085589
+  },
+  {
+    "id": "minecraft:dark_prismarine",
+    "name": "Prismarina oscura",
+    "hex": "#345C4C",
+    "mapRgb": 6085589
+  },
+  {
+    "id": "minecraft:packed_ice",
+    "name": "Hielo compacto",
+    "hex": "#8EB4FA",
+    "mapRgb": 10526975
+  },
+  {
+    "id": "minecraft:blue_ice",
+    "name": "Hielo azul",
+    "hex": "#74A8FD",
+    "mapRgb": 10526975
+  },
+  {
+    "id": "minecraft:snow_block",
+    "name": "Bloque de nieve",
+    "hex": "#F9FEFE",
+    "mapRgb": 16777215
+  },
+  {
+    "id": "minecraft:coal_block",
+    "name": "Bloque de carbón",
+    "hex": "#101010",
+    "mapRgb": 1644825
+  },
+  {
+    "id": "minecraft:iron_block",
+    "name": "Bloque de hierro",
+    "hex": "#DCDCDC",
+    "mapRgb": 10987431
+  },
+  {
+    "id": "minecraft:gold_block",
+    "name": "Bloque de oro",
+    "hex": "#F6D03E",
+    "mapRgb": 16445005
+  },
+  {
+    "id": "minecraft:diamond_block",
+    "name": "Bloque de diamante",
+    "hex": "#62EDE4",
+    "mapRgb": 6085589
+  },
+  {
+    "id": "minecraft:emerald_block",
+    "name": "Bloque de esmeralda",
+    "hex": "#2ACB58",
+    "mapRgb": 55610
+  },
+  {
+    "id": "minecraft:amethyst_block",
+    "name": "Bloque de amatista",
+    "hex": "#8662BF",
+    "mapRgb": 8339378
+  },
+  {
+    "id": "minecraft:lapis_block",
+    "name": "Bloque de lapislázuli",
+    "hex": "#1F438C",
+    "mapRgb": 4882687
+  },
+  {
+    "id": "minecraft:redstone_block",
+    "name": "Bloque de redstone",
+    "hex": "#B01905",
+    "mapRgb": 16711680
+  },
+  {
+    "id": "minecraft:copper_block",
+    "name": "Bloque de cobre",
+    "hex": "#C06C50"
+  },
+  {
+    "id": "minecraft:oxidized_copper",
+    "name": "Cobre oxidado",
+    "hex": "#52A385"
+  }
+]

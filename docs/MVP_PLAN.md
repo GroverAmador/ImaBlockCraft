@@ -8,17 +8,18 @@
 ## Alcance
 
 - Importar una imagen PNG o JPEG con el selector del dispositivo. Aplicar la orientación de la imagen antes de calcular la cuadrícula.
-- Ofrecer 16, 32, 64, 96 y 128 bloques en el lado mayor. Redondear el lado menor al entero más cercano, con un mínimo de una celda. Centrar la cuadrícula en una superficie con la proporción original y representar cada bloque como un cuadrado.
+- Permitir cualquier número entero entre 1 y 1024 bloques en el lado mayor, con 64 como valor inicial. Redondear el lado menor al entero más cercano, con un mínimo de una celda. Centrar la cuadrícula en una superficie con la proporción original y representar cada bloque como un cuadrado.
 - Elegir el destino antes de convertir. **Mapa** es el modo predeterminado y usa los colores de mapa de Minecraft Java a escala 1:1. **De frente** usa un color representativo de la textura de la cara visible.
 - Ajustar la saturación y el matiz de la imagen antes de buscar los bloques más cercanos. Componer la transparencia sobre blanco antes de comparar colores.
 - Ofrecer mapas planos y con relieve limitado. El mapa plano usa el tono normal. En el modo con relieve, subir respecto del bloque del norte da un tono más claro, mantener la altura da el tono normal y bajar da uno más oscuro. La vista previa indica el norte y el inspector muestra la altura relativa por celda.
-- Generar una paleta compacta durante el desarrollo a partir de una versión fijada de Minecraft Java y empaquetarla con la app. Usar PrismarineJS para los identificadores, las propiedades y las texturas necesarias para calcular el color frontal. Incorporar los colores de mapa desde una fuente versionada por separado. Empezar con los 16 bloques de concreto opaco. La app puede convertir desde el primer arranque sin descargar una base de datos ni texturas.
+- Empaquetar una paleta de 109 bloques para **De frente**, entre ellos concreto, lana, terracota, madera, piedra y minerales. **Mapa** usa 51 colores base distintos. El generador combina identificadores, propiedades y texturas de PrismarineJS para Minecraft Java 1.21.1 con tonos de mapa de una revisión fijada de MapartCraft. La conversión elige automáticamente el bloque más cercano al color de cada celda desde el primer arranque, sin descargas.
 - Mostrar total de bloques y desglose descendente con nombre, identificador de Minecraft, cantidad y porcentaje.
 - Permitir zoom, paneo y selección por toque. El inspector fijo muestra nombre, muestra de color y coordenadas desde (0, 0), arriba a la izquierda.
+- Abrir la app en **Proyectos guardados**. Mostrar «Aún no hay proyectos guardados» cuando la lista esté vacía. El botón **+** de la esquina inferior derecha abre el editor para crear un proyecto. Tocar un proyecto guardado lo abre en el editor.
 - Guardar en SQLite el nombre, la fecha, las dimensiones, el modo, la matriz y el desglose. Cada celda referencia una ficha de bloque con su identificador, nombre y color para el modo elegido. Solo se guardan fichas de los bloques que usa el mosaico. En mapas con relieve, guardar las alturas relativas para reproducir los tonos y el plano de construcción. Listar, abrir y eliminar proyectos locales. Los proyectos nuevos se pueden reabrir sin la imagen original ni la paleta de conversión, y se mantiene la lectura de proyectos anteriores.
 - Mostrar estados de carga, selección cancelada y errores recuperables de lectura, conversión y guardado.
 
-Para v2 quedan los filtros editables de materiales, más paletas y versiones de Minecraft, compensación por textura o iluminación, dithering, exportación, sincronización y publicación en otras plataformas. La conversión recibe una lista de bloques para permitir futuras paletas filtradas.
+Para v2 quedan los filtros editables de materiales, más paletas y versiones de Minecraft, compensación por textura o iluminación, dithering, exportación, sincronización y publicación en otras plataformas, incluida la web. La conversión recibe una lista de bloques para permitir futuras paletas filtradas.
 
 ## Responsable y roles
 
@@ -51,9 +52,24 @@ Grover Reynaldo Amador Escobar es el único integrante. Trabajará en una tarea 
 - **3 dic.** Se regeneró Drift con Flutter 3.50.1 y el código coincide con la versión del repositorio. En el primer arranque tras una instalación limpia en un emulador con Android 35, la base SQLite contenía los 16 bloques del JSON y cero proyectos. El análisis estático y las cinco pruebas pasaron. La prueba del catálogo también comprobó que los registros se conservan al reabrir la base.
 - **Ampliación del MVP.** Hay cambios parciales en los modos de conversión, los ajustes de color, el relieve y la persistencia. Falta generar y empaquetar la nueva paleta que esos cambios esperan. El análisis y las pruebas citados arriba corresponden a la versión previa a esta ampliación.
 
+### Avance al 4 de diciembre de 2026
+
+- **4 dic.** Se generó y empaquetó la paleta de 16 concretos para Mapa y De frente. Se eligió Minecraft Java 1.21.1 para los datos de bloques y texturas de PrismarineJS. Los tonos de los concretos se obtienen de una revisión fijada de MapartCraft, cuya tabla los documenta hasta Java 1.20. El generador comprueba los tonos normal y oscuro a partir del tono claro.
+- **5 dic. (adelantado).** La vista previa identifica el norte y el inspector muestra la altura relativa de la celda seleccionada. La referencia para la primera fila del mosaico es una fila al norte a altura 0.
+
+La paleta se regenera desde la raíz con `dart run tool/generate_palette.dart`. El generador descarga sus fuentes fijadas. La aplicación carga el JSON empaquetado.
+
+- **Resolución y materiales.** Se sustituyó la lista de tamaños fijos por un campo de 1 a 1024 bloques y se amplió la paleta inicial de concretos con nuevas familias. El motor omite colores de mapa duplicados al comparar candidatos. La vista previa genera una imagen de un píxel por bloque y la reutiliza al hacer zoom, desplazar o seleccionar una celda.
+- **Pantalla de inicio.** Se convirtió la lista de proyectos guardados en la pantalla inicial, con un estado vacío y el botón flotante **+** para crear. Se verificó por pruebas de interfaz la navegación desde la lista hacia un proyecto nuevo o guardado y el regreso a la lista.
+- **Compilación y prueba en teléfono.** Gradle instaló el NDK 28.2.13676358, las plataformas Android 35 y 36 y CMake 3.22.1. Se desactivó la compilación incremental de Kotlin en la configuración Android para evitar el fallo de caché del selector de imágenes en Windows con el proyecto y la caché de Pub en unidades distintas. En HyperOS se habilitó **Instalar vía USB**. Se compiló el APK de depuración, se actualizó la app en el teléfono conectado y se confirmó el arranque.
+
+`flutter analyze --no-pub` terminó sin incidencias y pasaron las 12 pruebas de `flutter test --no-pub`. La suite cubre ambos modos, saturación y matiz, PNG y JPEG, orientación EXIF, tamaños personalizados, una conversión a 1024 × 512, selección automática de materiales fuera del concreto, tonos y límites del relieve, inspección con zoom y paneo, persistencia y navegación. La prueba integral sin conexión en Android sigue programada para el 7 de diciembre.
+
 ## Aceptación
 
 - Para una imagen de 400 × 200 con definición 64, el resultado tiene 64 × 32 celdas. Para 200 × 400, tiene 32 × 64. Una imagen muy estrecha conserva al menos una celda en cada eje.
+- Una imagen con proporción 2:1 produce 333 × 167 celdas con el tamaño 333 y 1024 × 512 con el tamaño 1024. El editor valida el rango de 1 a 1024. Una imagen con un color representable más fielmente por otro material puede seleccionar un bloque distinto del concreto sin ajustes adicionales.
+- Al iniciar, se muestran los proyectos guardados o el aviso de lista vacía. El botón **+** abre un proyecto nuevo y tocar un proyecto de la lista lo abre.
 - El total coincide con el área de la matriz y con la suma de cantidades del desglose. Los porcentajes pueden diferir de 100 % por redondeo visual.
 - Con zoom y paneo activos, tocar una celda conocida muestra el bloque y las coordenadas esperados en el inspector fijo.
 - Tras guardar, reiniciar y abrir en modo avión, se conservan dimensiones, matriz y conteos. Eliminar retira el proyecto de la lista.
@@ -65,6 +81,7 @@ Grover Reynaldo Amador Escobar es el único integrante. Trabajará en una tarea 
 
 - `lib/core/` contiene tipos compartidos, color y acceso a datos.
 - `lib/features/conversion/` contiene el motor de conversión y el lienzo.
-- `lib/features/projects/` alojará la pantalla de proyectos cuando se extraiga del flujo inicial en `lib/ima_block_craft.dart`.
-- `assets/blocks/` contiene el catálogo JSON inicial y alojará la paleta compacta generada para ambos modos.
+- `lib/ima_block_craft.dart` contiene la pantalla inicial de proyectos y el flujo del editor.
+- `assets/blocks/` contiene el catálogo inicial de SQLite y el JSON generado para la conversión de ambos modos.
+- `tool/generate_palette.dart` regenera la paleta desde las revisiones fijadas de PrismarineJS y MapartCraft.
 - `android/` contiene la plataforma de entrega.

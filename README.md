@@ -1,6 +1,6 @@
 # ImaBlockCraft
 
-Aplicación Flutter para Android que convierte imágenes PNG y JPEG en mosaicos de bloques de Minecraft y guarda proyectos en el dispositivo. El catálogo inicial tiene 16 colores aproximados de concreto.
+Aplicación Flutter para Android que convierte imágenes PNG y JPEG en mosaicos de bloques de Minecraft y guarda proyectos en el dispositivo. La app incluye 109 bloques para el modo De frente y 51 colores base distintos para el modo Mapa.
 
 El [plan del MVP](docs/MVP_PLAN.md) recoge alcance, responsables, cronograma y criterios de aceptación.
 
@@ -15,5 +15,5 @@ flutter analyze
 flutter run
 ```
 
-En la app, elige el número de bloques del lado mayor e importa una imagen. Usa el gesto de pinza para acercar o alejar, arrastra para desplazar y toca una celda para inspeccionarla. La opción **Materiales** muestra las cantidades. **Guardar** crea una copia local que se puede abrir o eliminar desde el icono de carpeta.
+En la app, toca el botón de tamaño y escribe entre 1 y 1024 bloques para el lado mayor. Importa una imagen para que la app elija los bloques según sus colores. Usa el gesto de pinza para acercar o alejar, arrastra para desplazar y toca una celda para inspeccionarla. La opción **Materiales** muestra las cantidades. **Guardar** crea una copia local que se puede abrir o eliminar desde el icono de carpeta.
 

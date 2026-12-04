@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ima_block_craft/core/color_lab.dart';
 import 'package:ima_block_craft/core/models.dart';
 import 'package:ima_block_craft/features/conversion/mosaic_canvas.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,20 +12,17 @@ void main() {
       height: 1,
       aspectRatio: 2,
       cells: ['black', 'white'],
-    );
-    final white = MinecraftBlock(
-      minecraftId: 'white',
-      name: 'Concreto blanco',
-      r: 255,
-      g: 255,
-      b: 255,
-      hex: '#FFFFFF',
-      lab: rgbToLab(255, 255, 255),
+      mode: MosaicMode.map,
+      elevations: [0, 1],
+      styles: const {
+        'black': (name: 'Concreto negro', rgb: 0x191919),
+        'white': (name: 'Concreto blanco', rgb: 0xFFFFFF),
+      },
     );
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: MosaicCanvas(mosaic: mosaic, palette: {'white': white}),
+          body: MosaicCanvas(mosaic: mosaic),
         ),
       ),
     );
@@ -46,6 +42,6 @@ void main() {
     await tester.tapAt(viewport.topLeft + target);
     await tester.pump();
     expect(find.text('Concreto blanco'), findsOneWidget);
-    expect(find.text('(1, 0) · #FFFFFF'), findsOneWidget);
+    expect(find.text('(1, 0) · #FFFFFF · Altura relativa 1'), findsOneWidget);
   });
 }

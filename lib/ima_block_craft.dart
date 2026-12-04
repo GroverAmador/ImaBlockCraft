@@ -31,24 +31,33 @@ class ImaBlockCraft extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     title: 'ImaBlockCraft',
     theme: ThemeData(colorSchemeSeed: const Color(0xFF29785D)),
-    home: const _Home(),
+    home: const _Projects(),
   );
 }
 
-class _Home extends ConsumerStatefulWidget {
-  const _Home();
+class _ProjectEditor extends ConsumerStatefulWidget {
+  const _ProjectEditor({this.projectId});
+
+  final int? projectId;
 
   @override
-  ConsumerState<_Home> createState() => _HomeState();
+  ConsumerState<_ProjectEditor> createState() => _ProjectEditorState();
 }
 
-class _HomeState extends ConsumerState<_Home> {
+class _ProjectEditorState extends ConsumerState<_ProjectEditor> {
   Uint8List? _image;
   BlockMosaic? _mosaic;
   int _resolution = 64;
   ConversionOptions _options = const ConversionOptions(mode: MosaicMode.map);
   bool _busy = false;
   String? _status;
+  String? _projectName;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.projectId case final id?) unawaited(_openProject(id));
+  }
 
   Future<void> _run(Future<void> Function() task, String error) async {
     setState(() {
@@ -77,7 +86,11 @@ class _HomeState extends ConsumerState<_Home> {
     if (mounted) _image = bytes;
   }, 'No se pudo abrir la imagen. Prueba con un PNG o JPEG válido.');
 
-  Future<void> _convert({Uint8List? image, ConversionOptions? options}) async {
+  Future<void> _convert({
+    Uint8List? image,
+    ConversionOptions? options,
+    int? resolution,
+  }) async {
     final bytes = image ?? _image;
     if (bytes == null) return;
     final palette = await ref.read(paletteProvider.future);
@@ -85,16 +98,33 @@ class _HomeState extends ConsumerState<_Home> {
     final settings = options ?? _options;
     final mosaic = await convertImage(
       bytes,
-      _resolution,
+      resolution ?? _resolution,
       palette,
       options: settings,
     );
     if (mounted) {
       setState(() {
         _options = settings;
+        if (resolution != null) _resolution = resolution;
         _mosaic = mosaic;
       });
     }
+  }
+
+  Future<void> _configureResolution() async {
+    final resolution = await showDialog<int>(
+      context: context,
+      builder: (context) => _ResolutionDialog(_resolution),
+    );
+    if (!mounted || resolution == null || resolution == _resolution) return;
+    if (_image == null) {
+      setState(() => _resolution = resolution);
+      return;
+    }
+    await _run(
+      () => _convert(resolution: resolution),
+      'No se pudo convertir la imagen con ese tamaño.',
+    );
   }
 
   Future<void> _configure() async {
@@ -127,41 +157,45 @@ class _HomeState extends ConsumerState<_Home> {
     }, 'No se pudo guardar el proyecto.');
   }
 
-  Future<void> _projects() async {
-    final id = await Navigator.of(
-      context,
-    ).push<int>(MaterialPageRoute(builder: (context) => const _Projects()));
-    if (!mounted || id == null) return;
-    await _run(() async {
-      final project = await ref.read(databaseProvider).openProject(id);
-      if (project == null) throw StateError('Proyecto inexistente');
-      if (!mounted) return;
-      setState(() {
-        _image = null;
-        _mosaic = project.mosaic;
-        _resolution = project.mosaic.width > project.mosaic.height
-            ? project.mosaic.width
-            : project.mosaic.height;
-        _status = project.name;
-      });
-    }, 'No se pudo abrir el proyecto.');
-  }
+  Future<void> _openProject(int id) => _run(() async {
+    final project = await ref.read(databaseProvider).openProject(id);
+    if (project == null) throw StateError('Proyecto inexistente');
+    if (!mounted) return;
+    setState(() {
+      _image = null;
+      _mosaic = project.mosaic;
+      _projectName = project.name;
+      _resolution = project.mosaic.width > project.mosaic.height
+          ? project.mosaic.width
+          : project.mosaic.height;
+    });
+  }, 'No se pudo abrir el proyecto.');
 
   @override
   Widget build(BuildContext context) {
-    final palette = ref.watch(paletteProvider);
     final mosaic = _mosaic;
+    if (widget.projectId case final id? when mosaic == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Proyecto guardado')),
+        body: Center(
+          child: _busy
+              ? const CircularProgressIndicator()
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(_status ?? 'No se pudo abrir el proyecto.'),
+                    TextButton(
+                      onPressed: () => _openProject(id),
+                      child: const Text('Reintentar'),
+                    ),
+                  ],
+                ),
+        ),
+      );
+    }
+    final palette = ref.watch(paletteProvider);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('ImaBlockCraft'),
-        actions: [
-          IconButton(
-            tooltip: 'Proyectos guardados',
-            onPressed: _busy ? null : _projects,
-            icon: const Icon(Icons.folder_open),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(_projectName ?? 'Nuevo proyecto')),
       body: SafeArea(
         child: Column(
           children: [
@@ -174,33 +208,11 @@ class _HomeState extends ConsumerState<_Home> {
                   icon: const Icon(Icons.add_photo_alternate_outlined),
                   label: const Text('Importar'),
                 ),
-                DropdownButton<int>(
-                  value: _resolution,
-                  items: [
-                    for (final size in resolutions)
-                      DropdownMenuItem(
-                        value: size,
-                        child: Text('$size bloques'),
-                      ),
-                  ],
-                  onChanged: _busy || (_image == null && mosaic != null)
+                OutlinedButton(
+                  onPressed: _busy || (_image == null && mosaic != null)
                       ? null
-                      : (value) {
-                          if (value == null || value == _resolution) return;
-                          final previous = _resolution;
-                          setState(() => _resolution = value);
-                          unawaited(
-                            _run(() async {
-                              try {
-                                await _convert();
-                              } catch (_) {
-                                if (mounted)
-                                  setState(() => _resolution = previous);
-                                rethrow;
-                              }
-                            }, 'No se pudo convertir la imagen.'),
-                          );
-                        },
+                      : _configureResolution,
+                  child: Text('$_resolution bloques'),
                 ),
                 OutlinedButton(
                   onPressed: _busy || mosaic == null ? null : _save,
@@ -219,17 +231,18 @@ class _HomeState extends ConsumerState<_Home> {
               child: mosaic != null
                   ? MosaicCanvas(key: ObjectKey(mosaic), mosaic: mosaic)
                   : palette.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => Center(
-                  child: TextButton(
-                    onPressed: () => ref.invalidate(paletteProvider),
-                    child: const Text('Reintentar cargar el catálogo'),
-                  ),
-                ),
-                data: (_) => const Center(
-                  child: Text('Importa una imagen PNG o JPEG'),
-                ),
-              ),
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+                      error: (_, _) => Center(
+                        child: TextButton(
+                          onPressed: () => ref.invalidate(paletteProvider),
+                          child: const Text('Reintentar cargar el catálogo'),
+                        ),
+                      ),
+                      data: (_) => const Center(
+                        child: Text('Importa una imagen PNG o JPEG'),
+                      ),
+                    ),
             ),
             if (mosaic != null)
               ListTile(
@@ -261,6 +274,60 @@ class _HomeState extends ConsumerState<_Home> {
 
 String _modeLabel(MosaicMode mode) =>
     mode == MosaicMode.map ? 'Mapa' : 'De frente';
+
+class _ResolutionDialog extends StatefulWidget {
+  const _ResolutionDialog(this.resolution);
+
+  final int resolution;
+
+  @override
+  State<_ResolutionDialog> createState() => _ResolutionDialogState();
+}
+
+class _ResolutionDialogState extends State<_ResolutionDialog> {
+  final _form = GlobalKey<FormState>();
+  late String _value = widget.resolution.toString();
+
+  void _apply() {
+    if (_form.currentState!.validate()) {
+      Navigator.pop(context, int.parse(_value.trim()));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Tamaño del mosaico'),
+    content: Form(
+      key: _form,
+      child: TextFormField(
+        initialValue: _value,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        textInputAction: TextInputAction.done,
+        decoration: const InputDecoration(
+          labelText: 'Bloques en el lado mayor',
+          helperText: 'De $minResolution a $maxResolution',
+        ),
+        onChanged: (value) => _value = value,
+        onFieldSubmitted: (_) => _apply(),
+        validator: (value) {
+          final size = int.tryParse(value?.trim() ?? '', radix: 10);
+          if (size == null || size < minResolution || size > maxResolution) {
+            return 'Escribe un entero de $minResolution a $maxResolution';
+          }
+          return null;
+        },
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancelar'),
+      ),
+      FilledButton(onPressed: _apply, child: const Text('Aplicar')),
+    ],
+  );
+}
 
 class _ConversionDialog extends StatefulWidget {
   const _ConversionDialog(this.options);
@@ -294,7 +361,9 @@ class _ConversionDialogState extends State<_ConversionDialog> {
           onChanged: (mode) => setState(() => _mode = mode!),
         ),
         if (_mode == MosaicMode.map) ...[
-          Text(_relief == 0 ? 'Mapa plano' : 'Relieve máximo · ${_relief.round()}'),
+          Text(
+            _relief == 0 ? 'Mapa plano' : 'Relieve máximo · ${_relief.round()}',
+          ),
           Slider(
             value: _relief,
             max: 16,
@@ -404,9 +473,20 @@ class _Materials extends StatelessWidget {
 class _Projects extends ConsumerWidget {
   const _Projects();
 
+  void _openEditor(BuildContext context, {int? projectId}) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => _ProjectEditor(projectId: projectId)),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     appBar: AppBar(title: const Text('Proyectos guardados')),
+    floatingActionButton: FloatingActionButton(
+      onPressed: () => _openEditor(context),
+      tooltip: 'Crear proyecto',
+      child: const Icon(Icons.add),
+    ),
     body: ref
         .watch(projectsProvider)
         .when(
@@ -420,6 +500,7 @@ class _Projects extends ConsumerWidget {
           data: (projects) => projects.isEmpty
               ? const Center(child: Text('Aún no hay proyectos guardados'))
               : ListView.builder(
+                  padding: const EdgeInsets.only(bottom: 88),
                   itemCount: projects.length,
                   itemBuilder: (context, index) {
                     final project = projects[index];
@@ -431,7 +512,7 @@ class _Projects extends ConsumerWidget {
                       subtitle: Text(
                         '${project.width} × ${project.height} · $date',
                       ),
-                      onTap: () => Navigator.pop(context, project.id),
+                      onTap: () => _openEditor(context, projectId: project.id),
                       trailing: IconButton(
                         tooltip: 'Eliminar ${project.name}',
                         icon: const Icon(Icons.delete_outline),

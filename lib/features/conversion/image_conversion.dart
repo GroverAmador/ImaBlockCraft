@@ -7,7 +7,8 @@ import 'package:image/image.dart' as img;
 import '../../core/color_lab.dart';
 import '../../core/models.dart';
 
-const resolutions = [16, 32, 64, 96, 128];
+const minResolution = 1;
+const maxResolution = 1024;
 
 class ConversionOptions {
   const ConversionOptions({
@@ -32,7 +33,9 @@ Future<BlockMosaic> convertImage(
   final eligible = options.mode == MosaicMode.map
       ? palette.where((block) => block.mapRgb != null).toList()
       : palette;
-  if (!resolutions.contains(resolution) || eligible.isEmpty) {
+  if (resolution < minResolution ||
+      resolution > maxResolution ||
+      eligible.isEmpty) {
     throw ArgumentError(
       'Se necesita una resolución válida y al menos un bloque',
     );
@@ -53,10 +56,11 @@ BlockMosaic _convert(
   ConversionOptions options,
 ) {
   final decoder = img.findDecoderForData(bytes);
-  if (decoder is! img.PngDecoder && decoder is! img.JpegDecoder) {
+  if (decoder == null ||
+      (decoder is! img.PngDecoder && decoder is! img.JpegDecoder)) {
     throw const FormatException('Selecciona una imagen PNG o JPEG válida');
   }
-  final decoded = decoder!.decode(bytes);
+  final decoded = decoder.decode(bytes);
   if (decoded == null) {
     throw const FormatException('No se pudo decodificar la imagen');
   }
@@ -76,10 +80,15 @@ BlockMosaic _convert(
   );
   final map = options.mode == MosaicMode.map;
   final relief = map ? options.reliefLimit : 0;
+  // Blocks that share a map color also share all their relief tones.
+  final mapColors = <int>{};
+  final candidates = map
+      ? palette.where((block) => mapColors.add(block.mapRgb!)).toList()
+      : palette;
   final shades = {
     for (final step in relief == 0 ? [0] : [0, -1, 1])
       step: [
-        for (final block in palette)
+        for (final block in candidates)
           (block, map ? _labOf(mapShade(block.mapRgb!, step)) : block.lab),
       ],
   };
@@ -98,35 +107,34 @@ BlockMosaic _convert(
         : elevations[cells.length - width];
     final canDescend = north > 0;
     final canAscend = north < relief;
-    final (block, step) = matches.putIfAbsent(
-      (rgb, canDescend, canAscend),
-      () {
-        final lab = _labOf(rgb);
-        var best = palette.first;
-        var bestStep = 0;
-        var minDistance = double.infinity;
-        for (final entry in shades.entries) {
-          final step = entry.key;
-          if ((step < 0 && !canDescend) || (step > 0 && !canAscend)) {
-            continue;
-          }
-          for (final (candidate, color) in entry.value) {
-            final distance = deltaE76Squared(lab, color);
+    // Photos can contain hundreds of thousands of distinct RGB values.
+    if (matches.length >= 65536) matches.clear();
+    final (block, step) = matches.putIfAbsent((rgb, canDescend, canAscend), () {
+      final lab = _labOf(rgb);
+      var best = palette.first;
+      var bestStep = 0;
+      var minDistance = double.infinity;
+      for (final entry in shades.entries) {
+        final step = entry.key;
+        if ((step < 0 && !canDescend) || (step > 0 && !canAscend)) {
+          continue;
+        }
+        for (final (candidate, color) in entry.value) {
+          final distance = deltaE76Squared(lab, color);
           if (distance < minDistance) {
-              best = candidate;
-              bestStep = step;
+            best = candidate;
+            bestStep = step;
             minDistance = distance;
           }
-          }
         }
-        return (best, bestStep);
-      },
-    );
+      }
+      return (best, bestStep);
+    });
     cells.add(block.minecraftId);
     elevations?.add(north + step);
-    styles[block.minecraftId] = (
-      name: block.name,
-      rgb: map ? block.mapRgb! : block.rgb,
+    styles.putIfAbsent(
+      block.minecraftId,
+      () => (name: block.name, rgb: map ? block.mapRgb! : block.rgb),
     );
   }
   return BlockMosaic(
@@ -140,8 +148,7 @@ BlockMosaic _convert(
   );
 }
 
-Lab _labOf(int rgb) =>
-    rgbToLab((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255);
+Lab _labOf(int rgb) => rgbToLab((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255);
 
 int _adjustColor(int r, int g, int b, ConversionOptions options) {
   if (options.saturation == 1 && options.hue == 0) {

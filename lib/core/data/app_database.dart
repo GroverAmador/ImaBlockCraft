@@ -120,7 +120,7 @@ class AppDatabase extends _$AppDatabase {
         b: b,
         hex: hex,
         lab: rgbToLab(r, g, b),
-        mapRgb: entry['mapRgb'] as int,
+        mapRgb: entry['mapRgb'] as int?,
       );
     }).toList();
   }
