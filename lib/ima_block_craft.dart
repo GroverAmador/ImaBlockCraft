@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 
 import 'core/data/app_database.dart';
 import 'core/models.dart';
+import 'core/widgets/block_thumbnail.dart';
 import 'features/conversion/image_conversion.dart';
 import 'features/conversion/mosaic_canvas.dart';
 
@@ -454,15 +455,32 @@ class _Materials extends StatelessWidget {
     final entries = mosaic.materials.entries.toList();
     return Scaffold(
       appBar: AppBar(title: Text('Materiales · ${mosaic.total} bloques')),
-      body: ListView.builder(
+      body: ListView.separated(
+        padding: const EdgeInsets.all(12),
         itemCount: entries.length,
+        separatorBuilder: (_, _) => const SizedBox(height: 8),
         itemBuilder: (context, index) {
           final entry = entries[index];
-          final percent = (100 * entry.value / mosaic.total).toStringAsFixed(1);
-          return ListTile(
-            title: Text(mosaic.styles[entry.key]?.name ?? entry.key),
-            subtitle: Text(entry.key),
-            trailing: Text('${entry.value} · $percent %'),
+          final style = mosaic.styles[entry.key];
+          final share = 100 * entry.value / mosaic.total;
+          final percent = share < 0.1
+              ? '< 0.1 %'
+              : '${share.toStringAsFixed(1)} %';
+          final count = entry.value == 1
+              ? '1 bloque'
+              : '${entry.value} bloques';
+          return Card(
+            margin: EdgeInsets.zero,
+            child: ListTile(
+              isThreeLine: true,
+              leading: BlockThumbnail(id: entry.key, rgb: style?.rgb),
+              title: Text(style?.name ?? entry.key),
+              subtitle: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [Text(entry.key), Text('$count · $percent')],
+              ),
+            ),
           );
         },
       ),

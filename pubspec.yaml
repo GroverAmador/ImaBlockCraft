@@ -28,3 +28,4 @@ flutter:
   assets:
     - assets/blocks/palette.json
     - assets/blocks/generated_palette.json
+    - assets/blocks/textures/

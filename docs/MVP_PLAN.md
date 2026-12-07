@@ -65,6 +65,13 @@ La paleta se regenera desde la raíz con `dart run tool/generate_palette.dart`. 
 
 `flutter analyze --no-pub` terminó sin incidencias y pasaron las 12 pruebas de `flutter test --no-pub`. La suite cubre ambos modos, saturación y matiz, PNG y JPEG, orientación EXIF, tamaños personalizados, una conversión a 1024 × 512, selección automática de materiales fuera del concreto, tonos y límites del relieve, inspección con zoom y paneo, persistencia y navegación. La prueba integral sin conexión en Android sigue programada para el 7 de diciembre.
 
+### Avance al 7 de diciembre de 2026
+
+- **Persistencia del 6 dic.** Pasaron las 14 pruebas de Flutter. Las dos pruebas nuevas comprobaron la apertura de proyectos del formato anterior y la reapertura desde disco de un mapa con relieve. El mapa conservó el modo, la matriz, los colores, las alturas y los conteos. También se verificaron el listado y la eliminación.
+- **Pruebas del 7 dic.** Con el APK de depuración del 4 de diciembre, el emulador Pixel 9 con Android 17 pasó las pruebas en modo avión y con Wi‑Fi apagado. Se verificaron la instalación limpia, el mapa plano, el mapa con relieve, la vista frontal, la transparencia, la cancelación del selector y el rechazo recuperable de un PNG truncado. La conversión con el tamaño máximo produjo 1024 × 512 celdas y el desglose sumó 524.288 bloques. Se guardó un mapa con relieve, se reinició la app, se reabrió el mapa y se eliminó.
+- **APK actualizado y móvil.** Se compiló un APK de depuración nuevo. Android rechazó la actualización en el móvil con Android 16 porque la firma difiere de la instalación existente. Se instaló una copia de prueba independiente que abrió con la lista vacía y preservó la instalación original y sus datos. Esa misma copia convirtió un PNG a 64 × 32 en el emulador en modo avión.
+- **Pendiente.** Completar el flujo de importación, conversión y persistencia en el móvil. La conexión USB se perdió después de verificar el arranque. Para actualizar la instalación original conservando sus proyectos hace falta la firma con la que se instaló.
+
 ## Aceptación
 
 - Para una imagen de 400 × 200 con definición 64, el resultado tiene 64 × 32 celdas. Para 200 × 400, tiene 32 × 64. Una imagen muy estrecha conserva al menos una celda en cada eje.

@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/models.dart';
+import '../../core/widgets/block_thumbnail.dart';
 
 class MosaicCanvas extends StatefulWidget {
   const MosaicCanvas({
@@ -102,9 +103,9 @@ class _MosaicCanvasState extends State<MosaicCanvas> {
     return Column(
       children: [
         ListTile(
-          leading: rgb == null
+          leading: id == null
               ? const Icon(Icons.grid_on)
-              : CircleAvatar(backgroundColor: Color(0xFF000000 | rgb)),
+              : BlockThumbnail(id: id, rgb: rgb),
           title: Text(
             mosaic.styles[id]?.name ??
                 block?.name ??

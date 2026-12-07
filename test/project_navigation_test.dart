@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ima_block_craft/core/data/app_database.dart';
 import 'package:ima_block_craft/core/models.dart';
 import 'package:ima_block_craft/ima_block_craft.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _ProjectDatabase extends AppDatabase {
   _ProjectDatabase() : super(NativeDatabase.memory());
@@ -13,7 +14,15 @@ class _ProjectDatabase extends AppDatabase {
     id: id,
     name: 'Mi mosaico',
     createdAt: DateTime.utc(2026),
-    mosaic: BlockMosaic(width: 1, height: 1, aspectRatio: 1, cells: ['white']),
+    mosaic: BlockMosaic(
+      width: 1,
+      height: 1,
+      aspectRatio: 1,
+      cells: ['minecraft:white_concrete'],
+      styles: const {
+        'minecraft:white_concrete': (name: 'Concreto blanco', rgb: 0xCFD5D6),
+      },
+    ),
   );
 }
 
@@ -72,6 +81,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Mi mosaico'), findsOneWidget);
     expect(find.text('1 × 1 · 1 bloques'), findsOneWidget);
-    expect(find.text('Materiales'), findsOneWidget);
+    await tester.tap(find.text('Materiales'));
+    await tester.pumpAndSettle();
+    final card = find.byType(Card);
+    expect(card, findsOneWidget);
+    expect(find.text('Concreto blanco'), findsOneWidget);
+    expect(find.text('minecraft:white_concrete'), findsOneWidget);
+    expect(find.text('1 bloque · 100.0 %'), findsOneWidget);
+    final image = tester.widget<Image>(
+      find.descendant(of: card, matching: find.byType(Image)),
+    );
+    expect(
+      (image.image as AssetImage).assetName,
+      'assets/blocks/textures/white_concrete.png',
+    );
   });
 }

@@ -137,6 +137,9 @@ Future<void> main() async {
       }
     }
 
+    final textureDirectory = await Directory(
+      'assets/blocks/textures',
+    ).create(recursive: true);
     final palette = await Future.wait(
       catalog.entries.map((entry) async {
         final name = entry.key;
@@ -154,9 +157,11 @@ Future<void> main() async {
         }
 
         final textureName = name == 'snow_block' ? 'snow' : name;
-        final texture = img.decodePng(
-          await _fetch(client, '$_textures/$textureName.png'),
+        final textureBytes = await _fetch(
+          client,
+          '$_textures/$textureName.png',
         );
+        final texture = img.decodePng(textureBytes);
         if (texture == null) throw FormatException('Invalid texture for $id');
         final sums = [0.0, 0.0, 0.0];
         for (final pixel in texture) {
@@ -171,6 +176,23 @@ Future<void> main() async {
         final rgb = _pack([
           for (final sum in sums) (255 * sum / pixels).round(),
         ]);
+        // Animated block textures stack square frames vertically.
+        final thumbnail =
+            texture.height > texture.width &&
+                texture.height % texture.width == 0
+            ? img.encodePng(
+                img.copyCrop(
+                  texture,
+                  x: 0,
+                  y: 0,
+                  width: texture.width,
+                  height: texture.width,
+                ),
+              )
+            : textureBytes;
+        await File(
+          '${textureDirectory.path}/$name.png',
+        ).writeAsBytes(thumbnail);
         return {
           'id': id,
           'name': entry.value,

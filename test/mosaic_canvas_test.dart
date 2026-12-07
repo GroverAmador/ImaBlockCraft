@@ -11,19 +11,17 @@ void main() {
       width: 2,
       height: 1,
       aspectRatio: 2,
-      cells: ['black', 'white'],
+      cells: ['minecraft:black_concrete', 'minecraft:white_concrete'],
       mode: MosaicMode.map,
       elevations: [0, 1],
       styles: const {
-        'black': (name: 'Concreto negro', rgb: 0x191919),
-        'white': (name: 'Concreto blanco', rgb: 0xFFFFFF),
+        'minecraft:black_concrete': (name: 'Concreto negro', rgb: 0x191919),
+        'minecraft:white_concrete': (name: 'Concreto blanco', rgb: 0xFFFFFF),
       },
     );
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(
-          body: MosaicCanvas(mosaic: mosaic),
-        ),
+        home: Scaffold(body: MosaicCanvas(mosaic: mosaic)),
       ),
     );
     final finder = find.byType(InteractiveViewer);
@@ -43,5 +41,10 @@ void main() {
     await tester.pump();
     expect(find.text('Concreto blanco'), findsOneWidget);
     expect(find.text('(1, 0) · #FFFFFF · Altura relativa 1'), findsOneWidget);
+    final image = tester.widget<Image>(find.byType(Image));
+    expect(
+      (image.image as AssetImage).assetName,
+      'assets/blocks/textures/white_concrete.png',
+    );
   });
 }
