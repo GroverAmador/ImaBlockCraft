@@ -43,8 +43,8 @@ Grover Reynaldo Amador Escobar es el único integrante. Trabajará en una tarea 
 | 5 dic. | Integrar el relieve limitado de mapas Java, la vista previa y el inspector con altura relativa. Verificar tonos y selección tras zoom y paneo. |
 | 6 dic. | Completar guardado, lista, apertura y eliminación. Probar la reapertura de proyectos anteriores y nuevos con sus colores y alturas. |
 | 7 dic. | Probar el flujo completo en Android sin conexión. Cubrir instalación limpia, mapa plano, mapa con relieve, vista frontal, transparencia, cancelación, archivos inválidos y resolución máxima. |
-| 8 dic. | Corregir incidencias que bloqueen la entrega, ejecutar análisis y preparar APK de prueba. |
-| 9 dic. | Repetir prueba de aceptación desde instalación limpia y desde una con proyectos guardados. Entregar APK y registrar limitaciones conocidas. |
+| **8 dic.** | **Corregir incidencias que bloqueen la entrega, ejecutar análisis y preparar APK de prueba.** |
+| **9 dic.** | **Repetir prueba de aceptación desde instalación limpia y desde una con proyectos guardados. Entregar APK y registrar limitaciones conocidas.** |
 
 ### Avance al 3 de diciembre de 2026
 
@@ -71,6 +71,13 @@ La paleta se regenera desde la raíz con `dart run tool/generate_palette.dart`. 
 - **Pruebas del 7 dic.** Con el APK de depuración del 4 de diciembre, el emulador Pixel 9 con Android 17 pasó las pruebas en modo avión y con Wi‑Fi apagado. Se verificaron la instalación limpia, el mapa plano, el mapa con relieve, la vista frontal, la transparencia, la cancelación del selector y el rechazo recuperable de un PNG truncado. La conversión con el tamaño máximo produjo 1024 × 512 celdas y el desglose sumó 524.288 bloques. Se guardó un mapa con relieve, se reinició la app, se reabrió el mapa y se eliminó.
 - **APK actualizado y móvil.** Se compiló un APK de depuración nuevo. Android rechazó la actualización en el móvil con Android 16 porque la firma difiere de la instalación existente. Se instaló una copia de prueba independiente que abrió con la lista vacía y preservó la instalación original y sus datos. Esa misma copia convirtió un PNG a 64 × 32 en el emulador en modo avión.
 - **Pendiente.** Completar el flujo de importación, conversión y persistencia en el móvil. La conexión USB se perdió después de verificar el arranque. Para actualizar la instalación original conservando sus proyectos hace falta la firma con la que se instaló.
+
+### Cierre del 8 y 9 de diciembre de 2026
+
+- **8 dic.** Se restauraron las dependencias fijadas desde la caché local. `flutter analyze --no-pub` terminó sin incidencias, pasaron las 14 pruebas y `flutter build apk --debug --no-pub` generó el [APK de prueba](../build/app/outputs/flutter-apk/app-debug.apk). SHA-256: `3a360d1aed8308e74e0a64e67ce1d99183aa1cdbc9716453581ff51fce0e86c0`.
+- **9 dic.** Se instaló el APK recién compilado en el emulador Pixel 9 con Android 17. En modo avión y con Wi‑Fi apagado, el primer arranque mostró la lista vacía. La importación de un PNG de 400 × 200 produjo 64 × 32 celdas y 2048 bloques en Mapa plano, Mapa con relieve y De frente. Tras guardar el mapa con relieve y reiniciar la app, la lista conservó el proyecto y el editor recuperó sus dimensiones, el relieve y los conteos. El inspector mostró la altura relativa y el desglose sumó 2048 bloques. Eliminar el proyecto de prueba devolvió la lista al estado vacío.
+- **Cobertura adicional.** En Android se verificó que cancelar el selector devuelve al editor y que el tamaño máximo produce 1024 × 512 celdas con 524.288 bloques en el desglose. La suite de Flutter comprobó también la orientación EXIF, el rechazo de un PNG truncado, los ajustes de color, la selección con zoom y paneo y la apertura de proyectos del formato anterior.
+- **Limitaciones de la entrega.** El APK es de depuración y se validó en un emulador. Sigue pendiente la prueba integral en el teléfono físico. Para actualizar la instalación original del teléfono conservando sus proyectos se requiere la firma de esa instalación.
 
 ## Aceptación
 
