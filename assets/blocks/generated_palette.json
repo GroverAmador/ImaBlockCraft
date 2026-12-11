@@ -643,5 +643,351 @@
     "id": "minecraft:oxidized_copper",
     "name": "Cobre oxidado",
     "hex": "#52A385"
+  },
+  {
+    "id": "minecraft:quartz_block",
+    "name": "Bloque de cuarzo",
+    "hex": "#ECE6DF",
+    "mapRgb": 16776437
+  },
+  {
+    "id": "minecraft:quartz_bricks",
+    "name": "Ladrillos de cuarzo",
+    "hex": "#EBE5DE"
+  },
+  {
+    "id": "minecraft:quartz_pillar",
+    "name": "Pilar de cuarzo",
+    "hex": "#EBE7E0"
+  },
+  {
+    "id": "minecraft:bone_block",
+    "name": "Bloque de hueso",
+    "hex": "#E5E2D0",
+    "mapRgb": 16247203
+  },
+  {
+    "id": "minecraft:sandstone",
+    "name": "Arenisca",
+    "hex": "#D8CB9C",
+    "mapRgb": 16247203
+  },
+  {
+    "id": "minecraft:cut_sandstone",
+    "name": "Arenisca cortada",
+    "hex": "#DACEA0"
+  },
+  {
+    "id": "minecraft:red_sandstone",
+    "name": "Arenisca roja",
+    "hex": "#BB631D",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:cut_red_sandstone",
+    "name": "Arenisca roja cortada",
+    "hex": "#BD6620"
+  },
+  {
+    "id": "minecraft:end_stone_bricks",
+    "name": "Ladrillos de piedra del End",
+    "hex": "#DAE0A2",
+    "mapRgb": 16247203
+  },
+  {
+    "id": "minecraft:purpur_pillar",
+    "name": "Pilar de purpur",
+    "hex": "#AC82AC"
+  },
+  {
+    "id": "minecraft:polished_blackstone",
+    "name": "Piedra negra pulida",
+    "hex": "#353139"
+  },
+  {
+    "id": "minecraft:polished_blackstone_bricks",
+    "name": "Ladrillos de piedra negra pulida",
+    "hex": "#302B32"
+  },
+  {
+    "id": "minecraft:gilded_blackstone",
+    "name": "Piedra negra dorada",
+    "hex": "#382B26"
+  },
+  {
+    "id": "minecraft:polished_deepslate",
+    "name": "Pizarra profunda pulida",
+    "hex": "#484949"
+  },
+  {
+    "id": "minecraft:deepslate_tiles",
+    "name": "Baldosas de pizarra profunda",
+    "hex": "#373737"
+  },
+  {
+    "id": "minecraft:polished_tuff",
+    "name": "Toba pulida",
+    "hex": "#626864"
+  },
+  {
+    "id": "minecraft:tuff_bricks",
+    "name": "Ladrillos de toba",
+    "hex": "#62675F"
+  },
+  {
+    "id": "minecraft:chiseled_tuff",
+    "name": "Toba cincelada",
+    "hex": "#595E57"
+  },
+  {
+    "id": "minecraft:chiseled_tuff_bricks",
+    "name": "Ladrillos de toba cincelados",
+    "hex": "#636760"
+  },
+  {
+    "id": "minecraft:chiseled_stone_bricks",
+    "name": "Ladrillos de piedra cincelados",
+    "hex": "#787778"
+  },
+  {
+    "id": "minecraft:cracked_stone_bricks",
+    "name": "Ladrillos de piedra agrietados",
+    "hex": "#767676"
+  },
+  {
+    "id": "minecraft:bamboo_mosaic",
+    "name": "Mosaico de bambú",
+    "hex": "#BEAA4E",
+    "mapRgb": 15066419
+  },
+  {
+    "id": "minecraft:stripped_oak_log",
+    "name": "Tronco de roble sin corteza",
+    "hex": "#B19056"
+  },
+  {
+    "id": "minecraft:stripped_spruce_log",
+    "name": "Tronco de abeto sin corteza",
+    "hex": "#745A34"
+  },
+  {
+    "id": "minecraft:stripped_birch_log",
+    "name": "Tronco de abedul sin corteza",
+    "hex": "#C5B076"
+  },
+  {
+    "id": "minecraft:stripped_cherry_log",
+    "name": "Tronco de cerezo sin corteza",
+    "hex": "#D79195",
+    "mapRgb": 13742497
+  },
+  {
+    "id": "minecraft:stripped_crimson_stem",
+    "name": "Tallo carmesí sin corteza",
+    "hex": "#89395A",
+    "mapRgb": 9715553
+  },
+  {
+    "id": "minecraft:stripped_warped_stem",
+    "name": "Tallo distorsionado sin corteza",
+    "hex": "#3A9794",
+    "mapRgb": 3837580
+  },
+  {
+    "id": "minecraft:sponge",
+    "name": "Esponja",
+    "hex": "#C4C04B",
+    "mapRgb": 15066419
+  },
+  {
+    "id": "minecraft:wet_sponge",
+    "name": "Esponja mojada",
+    "hex": "#ABB546"
+  },
+  {
+    "id": "minecraft:hay_block",
+    "name": "Bala de heno",
+    "hex": "#A68826",
+    "mapRgb": 15066419
+  },
+  {
+    "id": "minecraft:dried_kelp_block",
+    "name": "Bloque de algas secas",
+    "hex": "#26311E",
+    "mapRgb": 6717235
+  },
+  {
+    "id": "minecraft:honeycomb_block",
+    "name": "Bloque de panal",
+    "hex": "#E5941E",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:glowstone",
+    "name": "Piedra luminosa",
+    "hex": "#AC8354",
+    "mapRgb": 16247203
+  },
+  {
+    "id": "minecraft:ochre_froglight",
+    "name": "Luz de rana ocre",
+    "hex": "#F5E9B6",
+    "mapRgb": 16247203
+  },
+  {
+    "id": "minecraft:verdant_froglight",
+    "name": "Luz de rana verde",
+    "hex": "#D3EBD0",
+    "mapRgb": 8365974
+  },
+  {
+    "id": "minecraft:pearlescent_froglight",
+    "name": "Luz de rana nacarada",
+    "hex": "#EBE1E5",
+    "mapRgb": 15892389
+  },
+  {
+    "id": "minecraft:exposed_copper",
+    "name": "Cobre expuesto",
+    "hex": "#A17E68"
+  },
+  {
+    "id": "minecraft:weathered_copper",
+    "name": "Cobre erosionado",
+    "hex": "#6C996E"
+  },
+  {
+    "id": "minecraft:cut_copper",
+    "name": "Cobre cortado",
+    "hex": "#BF6B51"
+  },
+  {
+    "id": "minecraft:exposed_cut_copper",
+    "name": "Cobre cortado expuesto",
+    "hex": "#9B7A65"
+  },
+  {
+    "id": "minecraft:weathered_cut_copper",
+    "name": "Cobre cortado erosionado",
+    "hex": "#6D916C"
+  },
+  {
+    "id": "minecraft:oxidized_cut_copper",
+    "name": "Cobre cortado oxidado",
+    "hex": "#509A7E"
+  },
+  {
+    "id": "minecraft:raw_iron_block",
+    "name": "Bloque de hierro en bruto",
+    "hex": "#A6886B",
+    "mapRgb": 14200723
+  },
+  {
+    "id": "minecraft:raw_gold_block",
+    "name": "Bloque de oro en bruto",
+    "hex": "#DEA92F",
+    "mapRgb": 16445005
+  },
+  {
+    "id": "minecraft:raw_copper_block",
+    "name": "Bloque de cobre en bruto",
+    "hex": "#9A6A4F",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:white_glazed_terracotta",
+    "name": "Terracota esmaltada blanca",
+    "hex": "#BCD4CB",
+    "mapRgb": 16777215
+  },
+  {
+    "id": "minecraft:light_gray_glazed_terracotta",
+    "name": "Terracota esmaltada gris clara",
+    "hex": "#90A6A8",
+    "mapRgb": 10066329
+  },
+  {
+    "id": "minecraft:gray_glazed_terracotta",
+    "name": "Terracota esmaltada gris",
+    "hex": "#535A5E",
+    "mapRgb": 5000268
+  },
+  {
+    "id": "minecraft:black_glazed_terracotta",
+    "name": "Terracota esmaltada negra",
+    "hex": "#441E20",
+    "mapRgb": 1644825
+  },
+  {
+    "id": "minecraft:brown_glazed_terracotta",
+    "name": "Terracota esmaltada marrón",
+    "hex": "#786A56",
+    "mapRgb": 6704179
+  },
+  {
+    "id": "minecraft:red_glazed_terracotta",
+    "name": "Terracota esmaltada roja",
+    "hex": "#B63C35",
+    "mapRgb": 10040115
+  },
+  {
+    "id": "minecraft:orange_glazed_terracotta",
+    "name": "Terracota esmaltada naranja",
+    "hex": "#9B935C",
+    "mapRgb": 14188339
+  },
+  {
+    "id": "minecraft:yellow_glazed_terracotta",
+    "name": "Terracota esmaltada amarilla",
+    "hex": "#EAC059",
+    "mapRgb": 15066419
+  },
+  {
+    "id": "minecraft:lime_glazed_terracotta",
+    "name": "Terracota esmaltada lima",
+    "hex": "#A3C637",
+    "mapRgb": 8375321
+  },
+  {
+    "id": "minecraft:green_glazed_terracotta",
+    "name": "Terracota esmaltada verde",
+    "hex": "#758E43",
+    "mapRgb": 6717235
+  },
+  {
+    "id": "minecraft:cyan_glazed_terracotta",
+    "name": "Terracota esmaltada cian",
+    "hex": "#34777D",
+    "mapRgb": 5013401
+  },
+  {
+    "id": "minecraft:light_blue_glazed_terracotta",
+    "name": "Terracota esmaltada celeste",
+    "hex": "#5FA5D1",
+    "mapRgb": 6724056
+  },
+  {
+    "id": "minecraft:blue_glazed_terracotta",
+    "name": "Terracota esmaltada azul",
+    "hex": "#2F418B",
+    "mapRgb": 3361970
+  },
+  {
+    "id": "minecraft:purple_glazed_terracotta",
+    "name": "Terracota esmaltada morada",
+    "hex": "#6E3098",
+    "mapRgb": 8339378
+  },
+  {
+    "id": "minecraft:magenta_glazed_terracotta",
+    "name": "Terracota esmaltada magenta",
+    "hex": "#D064C0",
+    "mapRgb": 11685080
+  },
+  {
+    "id": "minecraft:pink_glazed_terracotta",
+    "name": "Terracota esmaltada rosa",
+    "hex": "#EB9BB6",
+    "mapRgb": 15892389
   }
 ]

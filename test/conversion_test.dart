@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:ima_block_craft/core/color_lab.dart';
@@ -58,8 +59,24 @@ void main() {
         'minecraft:white_wool',
         'minecraft:blue_terracotta',
         'minecraft:oak_planks',
+        'minecraft:quartz_block',
+        'minecraft:oxidized_cut_copper',
+        'minecraft:cyan_glazed_terracotta',
       ]),
     );
+    for (final id in ids) {
+      final name = id.split(':').last;
+      final texture = await rootBundle.load('assets/blocks/textures/$name.png');
+      final bytes = texture.buffer.asUint8List(
+        texture.offsetInBytes,
+        texture.lengthInBytes,
+      );
+      expect(
+        img.decodePng(bytes),
+        isNotNull,
+        reason: 'Invalid texture for $id',
+      );
+    }
     final white = palette.singleWhere(
       (block) => block.minecraftId == 'minecraft:white_concrete',
     );

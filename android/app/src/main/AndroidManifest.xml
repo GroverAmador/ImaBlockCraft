@@ -2,7 +2,7 @@
     <application
         android:label="ImaBlockCraft"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher_imablockcraft">
         <activity
             android:name=".MainActivity"
             android:exported="true"

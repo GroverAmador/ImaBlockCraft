@@ -81,6 +81,63 @@ const _solidBlocks = {
   'redstone_block': 'Bloque de redstone',
   'copper_block': 'Bloque de cobre',
   'oxidized_copper': 'Cobre oxidado',
+  'quartz_block': 'Bloque de cuarzo',
+  'quartz_bricks': 'Ladrillos de cuarzo',
+  'quartz_pillar': 'Pilar de cuarzo',
+  'bone_block': 'Bloque de hueso',
+  'sandstone': 'Arenisca',
+  'cut_sandstone': 'Arenisca cortada',
+  'red_sandstone': 'Arenisca roja',
+  'cut_red_sandstone': 'Arenisca roja cortada',
+  'end_stone_bricks': 'Ladrillos de piedra del End',
+  'purpur_pillar': 'Pilar de purpur',
+  'polished_blackstone': 'Piedra negra pulida',
+  'polished_blackstone_bricks': 'Ladrillos de piedra negra pulida',
+  'gilded_blackstone': 'Piedra negra dorada',
+  'polished_deepslate': 'Pizarra profunda pulida',
+  'deepslate_tiles': 'Baldosas de pizarra profunda',
+  'polished_tuff': 'Toba pulida',
+  'tuff_bricks': 'Ladrillos de toba',
+  'chiseled_tuff': 'Toba cincelada',
+  'chiseled_tuff_bricks': 'Ladrillos de toba cincelados',
+  'chiseled_stone_bricks': 'Ladrillos de piedra cincelados',
+  'cracked_stone_bricks': 'Ladrillos de piedra agrietados',
+  'bamboo_mosaic': 'Mosaico de bambú',
+  'stripped_oak_log': 'Tronco de roble sin corteza',
+  'stripped_spruce_log': 'Tronco de abeto sin corteza',
+  'stripped_birch_log': 'Tronco de abedul sin corteza',
+  'stripped_cherry_log': 'Tronco de cerezo sin corteza',
+  'stripped_crimson_stem': 'Tallo carmesí sin corteza',
+  'stripped_warped_stem': 'Tallo distorsionado sin corteza',
+  'sponge': 'Esponja',
+  'wet_sponge': 'Esponja mojada',
+  'hay_block': 'Bala de heno',
+  'dried_kelp_block': 'Bloque de algas secas',
+  'honeycomb_block': 'Bloque de panal',
+  'glowstone': 'Piedra luminosa',
+  'ochre_froglight': 'Luz de rana ocre',
+  'verdant_froglight': 'Luz de rana verde',
+  'pearlescent_froglight': 'Luz de rana nacarada',
+  'exposed_copper': 'Cobre expuesto',
+  'weathered_copper': 'Cobre erosionado',
+  'cut_copper': 'Cobre cortado',
+  'exposed_cut_copper': 'Cobre cortado expuesto',
+  'weathered_cut_copper': 'Cobre cortado erosionado',
+  'oxidized_cut_copper': 'Cobre cortado oxidado',
+  'raw_iron_block': 'Bloque de hierro en bruto',
+  'raw_gold_block': 'Bloque de oro en bruto',
+  'raw_copper_block': 'Bloque de cobre en bruto',
+};
+
+const _frontTextures = {
+  'snow_block': 'snow',
+  'quartz_block': 'quartz_block_side',
+  'bone_block': 'bone_block_side',
+  'hay_block': 'hay_block_side',
+  'dried_kelp_block': 'dried_kelp_side',
+  'ochre_froglight': 'ochre_froglight_side',
+  'verdant_froglight': 'verdant_froglight_side',
+  'pearlescent_froglight': 'pearlescent_froglight_side',
 };
 
 Future<void> main() async {
@@ -107,6 +164,12 @@ Future<void> main() async {
             'Terracota ${_feminineColor(entry['name'] as String)}',
       },
       ..._solidBlocks,
+      for (final entry in concrete)
+        (entry['id'] as String)
+                .split(':')
+                .last
+                .replaceFirst('_concrete', '_glazed_terracotta'):
+            'Terracota esmaltada ${_feminineColor(entry['name'] as String)}',
     };
     final blocks = {
       for (final block
@@ -127,7 +190,9 @@ Future<void> main() async {
           version = versions[version.substring(1)];
         }
         final name = version?['NBTName'] as String?;
+        final axis = version?['NBTArgs']?['axis'];
         if (catalog.containsKey(name) &&
+            (axis == null || axis == 'y') &&
             block['supportBlockMandatory'] != true) {
           if (mapTones.containsKey(name)) {
             throw FormatException('Ambiguous map color for $name');
@@ -156,7 +221,7 @@ Future<void> main() async {
           throw FormatException('Unexpected Java map tones for $id');
         }
 
-        final textureName = name == 'snow_block' ? 'snow' : name;
+        final textureName = _frontTextures[name] ?? name;
         final textureBytes = await _fetch(
           client,
           '$_textures/$textureName.png',

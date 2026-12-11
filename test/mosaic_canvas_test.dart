@@ -4,6 +4,43 @@ import 'package:ima_block_craft/features/conversion/mosaic_canvas.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('counts partial maps and toggles the two grids independently', (
+    tester,
+  ) async {
+    final mosaic = BlockMosaic(
+      width: 256,
+      height: 129,
+      aspectRatio: 256 / 129,
+      cells: List.filled(256 * 129, 'minecraft:stone'),
+      mode: MosaicMode.map,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('es'),
+        supportedLocales: const [Locale('es')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: Scaffold(body: MosaicCanvas(mosaic: mosaic)),
+      ),
+    );
+
+    final switches = find.byType(Switch);
+    expect(switches, findsNWidgets(2));
+    await tester.tap(switches.last);
+    await tester.pump();
+    expect(find.text('4 mapas · 2 columnas × 2 filas'), findsOneWidget);
+    expect(tester.widget<Switch>(switches.first).value, isFalse);
+
+    await tester.tap(switches.first);
+    await tester.pump();
+    expect(tester.widget<Switch>(switches.first).value, isTrue);
+    expect(tester.widget<Switch>(switches.last).value, isTrue);
+
+    await tester.tap(switches.last);
+    await tester.pump();
+    expect(find.text('4 mapas · 2 columnas × 2 filas'), findsNothing);
+    expect(tester.widget<Switch>(switches.first).value, isTrue);
+  });
+
   testWidgets('inspects the cell under a tap after zoom and pan', (
     tester,
   ) async {
@@ -21,6 +58,9 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('es'),
+        supportedLocales: const [Locale('es')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: Scaffold(body: MosaicCanvas(mosaic: mosaic)),
       ),
     );

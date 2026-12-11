@@ -5,6 +5,7 @@ import 'package:ima_block_craft/core/data/app_database.dart';
 import 'package:ima_block_craft/core/models.dart';
 import 'package:ima_block_craft/ima_block_craft.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _ProjectDatabase extends AppDatabase {
   _ProjectDatabase() : super(NativeDatabase.memory());
@@ -27,6 +28,50 @@ class _ProjectDatabase extends AppDatabase {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('saves dark mode and English from the projects settings', (
+    tester,
+  ) async {
+    Widget app() => ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        projectsProvider.overrideWith((ref) => Stream.value(<Project>[])),
+        paletteProvider.overrideWith((ref) async => []),
+      ],
+      child: const ImaBlockCraft(),
+    );
+
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Ajustes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.tap(find.text('Español'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aplicar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved projects'), findsOneWidget);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
+    );
+
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.text('No saved projects yet'), findsOneWidget);
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
+    );
+    await tester.tap(find.byTooltip('Create project'));
+    await tester.pumpAndSettle();
+    expect(find.text('New project'), findsOneWidget);
+    expect(find.text('Import'), findsOneWidget);
+  });
+
   testWidgets('opens the empty projects menu and starts a new project with +', (
     tester,
   ) async {
@@ -48,7 +93,7 @@ void main() {
     expect(find.text('Nuevo proyecto'), findsOneWidget);
     expect(find.text('Importar'), findsOneWidget);
 
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Proyectos guardados'), findsOneWidget);
   });
@@ -77,10 +122,21 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final projectCard = find.ancestor(
+      of: find.text('Mi mosaico'),
+      matching: find.byType(Card),
+    );
+    expect(projectCard, findsOneWidget);
+    final tile = tester.widget<ListTile>(
+      find.descendant(of: projectCard, matching: find.byType(ListTile)),
+    );
+    expect(tile.leading, isNotNull);
     await tester.tap(find.text('Mi mosaico'));
     await tester.pumpAndSettle();
     expect(find.text('Mi mosaico'), findsOneWidget);
     expect(find.text('1 × 1 · 1 bloques'), findsOneWidget);
+    expect(find.byType(Switch), findsOneWidget);
+    expect(find.text('Mapas de 128 × 128'), findsNothing);
     await tester.tap(find.text('Materiales'));
     await tester.pumpAndSettle();
     final card = find.byType(Card);
